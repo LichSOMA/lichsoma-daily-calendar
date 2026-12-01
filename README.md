@@ -4,11 +4,11 @@
 
 ## 배포 버전·설치 안내
 
-- **현재 버전**: 1.1.0
+- **현재 버전**: 1.1.1
 - **Foundry VTT**: 13 / 14 (manifest의 verified: 14)
 - **최신 릴리즈**: [LichSOMA's Daily Calendar Releases](https://github.com/LichSOMA/lichsoma-daily-calendar/releases/latest)
 - **설치용 manifest**: [module.json](https://github.com/LichSOMA/lichsoma-daily-calendar/releases/latest/download/module.json)
-- **수동 설치 ZIP**: [lichsoma-daily-calendar.zip](https://github.com/LichSOMA/lichsoma-daily-calendar/releases/download/1.1.0/lichsoma-daily-calendar.zip)
+- **수동 설치 ZIP**: [lichsoma-daily-calendar.zip](https://github.com/LichSOMA/lichsoma-daily-calendar/releases/download/1.1.1/lichsoma-daily-calendar.zip)
 
 릴리즈 첨부 파일의 `lichsoma-daily-calendar.zip`을 사용하세요. GitHub의 자동 생성 `Source code` 압축 파일과는 구성이 다릅니다. ZIP에는 실행 파일·자원, README와 라이선스를 포함하며, 테스트·개발용 문서와 이전 압축 파일은 포함하지 않습니다. 개발·API 문서는 GitHub 저장소에서 확인할 수 있습니다.
 
@@ -85,6 +85,10 @@ MIT License
 제작: LichSoma
 
 ## 업데이트 내역
+
+### 1.1.1
+
+- 테마 적용 시 버튼 UI를 개선했습니다.
 
 ### 1.1.0
 
