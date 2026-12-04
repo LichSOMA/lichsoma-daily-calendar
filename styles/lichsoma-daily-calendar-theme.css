@@ -71,7 +71,8 @@ body[data-ldc-theme-source="speaker"][data-ldc-ui-theme="light"] :is(#lichsoma-d
   --ldc-button-bg: rgba(98, 107, 120, 0.06);
   --ldc-hover-bg: var(--speaker-light-hover, #c3c9d2);
   --ldc-hover-border: #626b78;
-  --ldc-accent: #526d8c;
+  /* A deeper blue keeps selected controls legible on their tinted light fill. */
+  --ldc-accent: #285a91;
 }
 
 body:is([data-ldc-theme="retro-terminal"], [data-ldc-theme="terminal-red"]) :is(#lichsoma-daily-calendar-container, #ldc-panel, #lichsoma-daily-calendar-webfont-css-editor) {
