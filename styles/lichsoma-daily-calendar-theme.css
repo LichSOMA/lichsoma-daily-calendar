@@ -168,6 +168,17 @@ body[data-ldc-theme] #lichsoma-daily-calendar-webfont-css-editor.lichsoma-daily-
   color: var(--ldc-text);
   border-color: var(--ldc-border);
 }
+body[data-ldc-theme] #lichsoma-daily-calendar-webfont-css-editor :is(input, textarea) {
+  --input-text-color: var(--ldc-text);
+  --input-focus-text-color: var(--ldc-text);
+  --input-placeholder-color: color-mix(in srgb, var(--ldc-muted) 70%, var(--ldc-text));
+  --input-focus-outline-color: var(--ldc-accent);
+  caret-color: var(--ldc-text);
+}
+body[data-ldc-theme] #lichsoma-daily-calendar-webfont-css-editor :is(input, textarea)::placeholder {
+  color: var(--input-placeholder-color);
+  opacity: 1;
+}
 
 #lichsoma-daily-calendar-webfont-css-editor button:not(:disabled):is(:hover, :focus-visible) {
   background: var(--ldc-hover-bg) !important;
