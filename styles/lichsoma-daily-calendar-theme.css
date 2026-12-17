@@ -5,6 +5,8 @@
   --ldc-panel-bg: #0b0a13;
   --ldc-panel-border: rgba(255, 255, 255, 0.18);
   --ldc-text: rgba(255, 255, 255, 0.85);
+  --ldc-input-value: var(--ldc-text);
+  --ldc-placeholder: #9b939f;
   --ldc-muted: rgba(255, 255, 255, 0.6);
   --ldc-border: rgba(255, 255, 255, 0.2);
   --ldc-divider: rgba(255, 255, 255, 0.1);
@@ -28,6 +30,8 @@ body[data-ldc-theme-source="core"][data-ldc-theme="simple"] #lichsoma-daily-cale
   --ldc-panel-bg: #efede6;
   --ldc-panel-border: rgba(97, 89, 81, 0.35);
   --ldc-text: #302b25;
+  --ldc-input-value: #171b24;
+  --ldc-placeholder: #55566c;
   --ldc-muted: #615951;
   --ldc-border: #a69d92;
   --ldc-divider: rgba(97, 89, 81, 0.25);
@@ -65,6 +69,8 @@ body[data-ldc-theme-source="speaker"][data-ldc-ui-theme="light"] :is(#lichsoma-d
   --ldc-panel-bg: var(--speaker-light-bg, #cdd1d6);
   --ldc-panel-border: rgba(98, 107, 120, 0.35);
   --ldc-text: var(--speaker-light-text, #262a32);
+  --ldc-input-value: #171b24;
+  --ldc-placeholder: #55566c;
   --ldc-muted: var(--speaker-light-muted, #626b78);
   --ldc-border: var(--speaker-light-border, #929ba8);
   --ldc-divider: rgba(98, 107, 120, 0.25);
@@ -81,6 +87,8 @@ body:is([data-ldc-theme="retro-terminal"], [data-ldc-theme="terminal-red"]) :is(
   --ldc-panel-bg: var(--speaker-terminal-window-bg, rgba(5, 9, 8, 0.9));
   --ldc-panel-border: var(--speaker-terminal-border, rgb(var(--speaker-terminal-rgb, 143 255 199) / 0.3));
   --ldc-text: var(--speaker-terminal-fg, #8fffc7);
+  --ldc-input-value: var(--ldc-text);
+  --ldc-placeholder: #5b9f83;
   --ldc-muted: var(--speaker-terminal-muted, #6cb99a);
   --ldc-border: var(--speaker-terminal-border, rgb(var(--speaker-terminal-rgb, 143 255 199) / 0.3));
   --ldc-divider: rgb(var(--speaker-terminal-rgb, 143 255 199) / 0.2);
@@ -168,12 +176,17 @@ body[data-ldc-theme] #lichsoma-daily-calendar-webfont-css-editor.lichsoma-daily-
   color: var(--ldc-text);
   border-color: var(--ldc-border);
 }
-body[data-ldc-theme] #lichsoma-daily-calendar-webfont-css-editor :is(input, textarea) {
-  --input-text-color: var(--ldc-text);
-  --input-focus-text-color: var(--ldc-text);
-  --input-placeholder-color: color-mix(in srgb, var(--ldc-muted) 70%, var(--ldc-text));
+body[data-ldc-theme] #lichsoma-daily-calendar-webfont-css-editor.lichsoma-daily-calendar-css-editor .window-content :is(input, textarea) {
+  --input-text-color: var(--ldc-input-value);
+  --input-focus-text-color: var(--ldc-input-value);
+  --input-placeholder-color: var(--ldc-placeholder);
   --input-focus-outline-color: var(--ldc-accent);
-  caret-color: var(--ldc-text);
+  color: var(--ldc-input-value);
+  caret-color: var(--ldc-input-value);
+}
+body[data-ldc-theme="terminal-red"] #lichsoma-daily-calendar-webfont-css-editor {
+  --ldc-input-value: #ffb8b8;
+  --ldc-placeholder: #b96d75;
 }
 body[data-ldc-theme] #lichsoma-daily-calendar-webfont-css-editor :is(input, textarea)::placeholder {
   color: var(--input-placeholder-color);
