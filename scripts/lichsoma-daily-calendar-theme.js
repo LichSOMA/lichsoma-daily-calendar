@@ -14,14 +14,22 @@ export function getInheritedCalendarTheme() {
   if (!selector?.active) return null;
   try {
     const value = selector.api?.getChatTheme?.() ?? game.settings.get('lichsoma-speaker-selector', 'chatTheme');
-    return ['dark-simple', 'simple-light', 'retro-terminal', 'terminal-red'].includes(value) ? value : 'dark-simple';
-  } catch { return 'dark-simple'; }
+    return ['simple-dark', 'simple-light', 'terminal-green', 'terminal-red', 'gothic-horror', 'fantasy', 'orbital', 'detective', 'neon'].includes(value) ? value : 'simple-dark';
+  } catch { return 'simple-dark'; }
 }
 
 function syncCoreUITheme(body) {
   const inherited = getInheritedCalendarTheme();
   if (inherited) {
-    body.dataset.ldcUiTheme = inherited === 'simple-light' ? 'light' : 'dark';
+    body.dataset.ldcUiTheme = ['simple-light','detective'].includes(inherited) ? 'light' : 'dark';
+    return;
+  }
+  if (body.dataset.ldcTheme === 'orbital') {
+    body.dataset.ldcUiTheme = 'dark';
+    return;
+  }
+  if (body.dataset.ldcSimpleMode) {
+    body.dataset.ldcUiTheme = body.dataset.ldcSimpleMode;
     return;
   }
   let themed;
@@ -46,7 +54,7 @@ function syncCoreUITheme(body) {
 
 function observeCoreUITheme(body) {
   syncCoreUITheme(body);
-  if (getInheritedCalendarTheme()) {
+  if (getInheritedCalendarTheme() || body.dataset.ldcSimpleMode || body.dataset.ldcTheme === 'orbital') {
     themeObserver?.disconnect();
     observedBody = null;
     return;
@@ -72,8 +80,15 @@ export function applyCalendarTheme(value, body = document.body) {
     catch { value = 'simple'; }
   }
   const inherited = getInheritedCalendarTheme();
+  const theme = inherited ?? (Object.hasOwn(calendarThemes, value) ? value : "simple-dark");
   body.dataset.ldcThemeSource = inherited ? 'speaker' : 'core';
-  body.dataset.ldcTheme = ['retro-terminal', 'terminal-red'].includes(inherited ?? value) ? (inherited ?? value) : 'simple';
+  body.dataset.ldcPalette = theme;
+  body.dataset.ldcTheme = ['terminal-green', 'terminal-red', 'gothic-horror', 'fantasy', 'orbital'].includes(theme) ? theme : 'simple';
+  if (['simple-dark','simple-light','detective','neon'].includes(theme)) {
+    body.dataset.ldcSimpleMode = ['simple-light','detective'].includes(theme) ? 'light' : 'dark';
+  } else {
+    delete body.dataset.ldcSimpleMode;
+  }
   observeCoreUITheme(body);
 }
 
@@ -90,9 +105,9 @@ export function lockCalendarThemeSetting(app, html) {
     field.disabled = themeFieldDisabled.get(field);
     themeFieldDisabled.delete(field);
   }
-  if (inherited) field.value = ['retro-terminal', 'terminal-red'].includes(inherited) ? inherited : 'simple';
+  if (inherited) field.value = inherited;
   else {
-    try { field.value = game.settings.get(MODULE_ID, CALENDAR_THEME_SETTING); }
+    try { const v = game.settings.get(MODULE_ID, CALENDAR_THEME_SETTING); field.value = Object.hasOwn(calendarThemes,v) ? v : "simple-dark"; }
     catch { /* Settings may not be registered yet. */ }
   }
   const group = field.closest('.form-group');
@@ -109,6 +124,19 @@ export function lockCalendarThemeSetting(app, html) {
   }
 }
 
+const calendarThemes = {
+  simple: 'LICHSOMA.DAILY_CALENDAR.Settings.Theme.Simple',
+  'simple-dark': 'LICHSOMA.DAILY_CALENDAR.Settings.Theme.DarkSimple',
+  'simple-light': 'LICHSOMA.DAILY_CALENDAR.Settings.Theme.SimpleWhite',
+  'terminal-green': 'LICHSOMA.DAILY_CALENDAR.Settings.Theme.RetroTerminal',
+  'terminal-red': 'LICHSOMA.DAILY_CALENDAR.Settings.Theme.TerminalRed',
+  'gothic-horror': 'LICHSOMA.DAILY_CALENDAR.Settings.Theme.Gothic',
+  'detective': 'LICHSOMA.DAILY_CALENDAR.Settings.Theme.Detective',
+  'neon': 'LICHSOMA.DAILY_CALENDAR.Settings.Theme.Neon',
+  'fantasy': 'LICHSOMA.DAILY_CALENDAR.Settings.Theme.Grimoire',
+  'orbital': 'LICHSOMA.DAILY_CALENDAR.Settings.Theme.SciFi'
+};
+
 export function registerCalendarThemeSetting() {
   Hooks.on('renderSettingsConfig', lockCalendarThemeSetting);
   Hooks.on('lichsoma-speaker-selector.themeChanged', () => {
@@ -119,11 +147,7 @@ export function registerCalendarThemeSetting() {
     name: 'LICHSOMA.DAILY_CALENDAR.Settings.Theme.Name',
     hint: 'LICHSOMA.DAILY_CALENDAR.Settings.Theme.Hint',
     scope: 'client', config: true, type: String, default: 'simple',
-    choices: {
-      simple: 'LICHSOMA.DAILY_CALENDAR.Settings.Theme.Simple',
-      'retro-terminal': 'LICHSOMA.DAILY_CALENDAR.Settings.Theme.RetroTerminal',
-      'terminal-red': 'LICHSOMA.DAILY_CALENDAR.Settings.Theme.TerminalRed'
-    },
+    choices: calendarThemes,
     onChange: value => applyCalendarTheme(value)
   });
   applyCalendarTheme();

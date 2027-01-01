@@ -1,0 +1,127 @@
+/* GM controls. The ticket imports this after the shared theme palette. */
+#ldc-panel {
+  --ldc-focus: var(--lsb-halo);
+  --ldc-selected: var(--lsb-chosen);
+  position: fixed;
+  right: 10px;
+  bottom: calc(var(--taskbar-height, 45px) + 5px);
+  z-index: 1100;
+  box-sizing: border-box;
+  width: min(332px, 100vw - 20px);
+  max-height: calc(100dvh - var(--taskbar-height, 45px) - 22px);
+  overflow: auto;
+  padding: 12px;
+  background: var(--ldc-panel-bg);
+  border: 1px solid var(--ldc-panel-border);
+  box-shadow: 0 4px 20px #0008;
+  font-family: var(--ldc-text-font);
+  font-synthesis: none;
+  transition: opacity .2s, transform .2s;
+}
+#ldc-panel.hidden { visibility: hidden; opacity: 0; transform: translateY(10px); }
+#ldc-panel [hidden], .ldc-live-clock-dialog label[hidden] { display: none; }
+#ldc-panel .ldc-content, #ldc-panel .ldc-section { display: grid; gap: 8px; }
+#ldc-panel .ldc-content { gap: 12px; }
+#ldc-panel .ldc-section { min-width: 0; grid-template-columns: minmax(0, 1fr); }
+.ldc-time-heading-calendar, .ldc-phase-heading {
+  display: grid;
+  grid-template-columns: 28px 1fr 28px;
+  align-items: center;
+  gap: 6px;
+}
+.ldc-section-time:not(.ldc-calendar-active) :is(.ldc-time-heading-calendar,.ldc-nav-btn) { display: none; }
+.ldc-section-time:not(.ldc-calendar-active) .ldc-phase-heading { grid-template-columns: 1fr; }
+#ldc-panel .ldc-section-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--ldc-text);
+}
+#ldc-panel .ldc-section-title:not(.ldc-day-count-label)::before,
+#ldc-panel .ldc-section-title:not(.ldc-day-count-label)::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--ldc-divider);
+}
+#ldc-panel .ldc-day-count-label { font-size: 14px; }
+#ldc-panel .ldc-buttons, #ldc-panel .lwc-section-weather .lwc-weather-buttons, .ldc-clock-stepper {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+#ldc-panel .lwc-section-weather .lwc-weather-buttons { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+#ldc-panel .ldc-clock-stepper {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) 76px repeat(3, minmax(0, 1fr));
+  gap: 4px;
+}
+.ldc-clock-actions { display: flex; flex-wrap: wrap; gap: 4px; }
+#ldc-panel button:is(.ldc-time-btn,.ldc-nav-btn,.lwc-weather-btn,[data-adjust],.ldc-edit-time) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 36px;
+  padding: 0;
+  background: var(--lsb-idle);
+  color: var(--lsb-ink);
+  border: 1px solid var(--lsb-line);
+  border-radius: 3px;
+  box-shadow: none;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+  cursor: pointer;
+}
+#ldc-panel button i { margin: 0; color: inherit; font-size: 14px; }
+#ldc-panel button.ldc-nav-btn { height: 28px; }
+#ldc-panel button:is(.ldc-nav-btn,.ldc-edit-time) { background: transparent; border-color: transparent; }
+#ldc-panel button.lwc-weather-btn { flex-direction: column; height: 46px; font-size: 11px; }
+#ldc-panel button.lwc-weather-btn::after { content: attr(title); }
+#ldc-panel button.ldc-edit-time output {
+  color: var(--ldc-focus);
+  font: 650 21px/1 var(--ldc-display-font);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+#ldc-panel button[aria-pressed=true] {
+  background: var(--ldc-selected);
+  border-color: var(--ldc-focus);
+  color: var(--ldc-focus);
+}
+#ldc-panel button:not(:disabled):hover { border-color: var(--ldc-focus); color: var(--ldc-focus); }
+#ldc-panel button:not(:disabled,[aria-pressed=true]):hover { background: var(--lsb-over); }
+#ldc-panel button[aria-pressed=true]:not(:disabled):hover { box-shadow: inset 0 0 0 1px var(--ldc-focus); }
+#ldc-panel button:focus-visible { outline: 2px solid var(--ldc-focus); outline-offset: 1px; }
+#ldc-panel button:disabled { cursor: not-allowed; opacity: .55; }
+body[data-ldc-ui-theme="light"] #ldc-panel { --ldc-focus: #224c80; }
+body[data-ldc-theme="simple"][data-ldc-ui-theme="dark"] #ldc-panel {
+  --ldc-focus: #c4dcff;
+  --ldc-selected: #304762;
+  --lsb-over: #353f54;
+}
+body[data-ldc-theme="gothic-horror"] #ldc-panel {
+  --ldc-focus: #ffc19b;
+  --ldc-panel-bg: #211319;
+  --ldc-panel-border: #81424a;
+  --ldc-divider: #67353c;
+  --ldc-text: #eedaca;
+  --lsb-ink: #f6e6d5;
+  --lsb-idle: #361e25;
+  --lsb-line: #63323c;
+  --lsb-over: #55242f;
+  --ldc-display-font: Consolas, monospace;
+}
+body[data-ldc-theme="gothic-horror"] #ldc-panel button[aria-pressed=true] {
+  border-color: #b85e53;
+  background-color: #331b21;
+  color: #fff0d9;
+}
+body[data-ldc-theme="gothic-horror"] #ldc-panel button[aria-pressed=true] i { color: var(--ldc-focus); }
+

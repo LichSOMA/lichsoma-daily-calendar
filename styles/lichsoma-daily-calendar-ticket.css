@@ -1,0 +1,926 @@
+@import url("./lichsoma-daily-calendar-controls.css");
+@import url("./lichsoma-daily-calendar-agenda.css");
+@import url("./lichsoma-daily-calendar-motion.css");
+
+#lichsoma-daily-calendar-container .ldc-ticket {
+  --ticket-paper: #f8f9fc;
+  --ticket-ink: #222b39;
+  --ticket-accent: #2d537c;
+  --ticket-outline: #7c95b0;
+  --ticket-stamp: #ffffff;
+  --ticket-flashback: #773f61;
+  --ticket-flashback-ink: #ffffff;
+  position: relative;
+  display: block;
+  width: min(280px, 100%);
+  min-width: 0;
+  height: auto;
+  margin: 0 0 7px;
+  padding: 0 31px 0 0;
+  border: 0;
+  background: transparent;
+  color: var(--ticket-ink);
+  text-align: start;
+  line-height: 1.25;
+  --ticket-font: var(--ldc-text-font);
+  --ticket-display-font: var(--ldc-display-font);
+  font-family: var(--ticket-font);
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 500;
+  font-variation-settings: normal;
+  font-synthesis: none;
+  cursor: pointer;
+  transform: rotate(3deg);
+  transform-origin: 45% 50%;
+  /* Switch type and geometry immediately, preserving the hover glow. */
+  transition-property: filter;
+}
+
+#lichsoma-daily-calendar-container .ldc-ticket-custom-font {
+  --ticket-font: var(--ldc-calendar-font-family, var(--ldc-theme-font, var(--font-primary, sans-serif)));
+  --ticket-display-font: var(--ticket-font);
+  font-style: inherit;
+  font-variation-settings: inherit;
+  font-synthesis: weight style;
+}
+
+#lichsoma-daily-calendar-container .ldc-ticket:is(:focus, :focus-visible, :hover) {
+  outline: none;
+  box-shadow: none;
+}
+
+#lichsoma-daily-calendar-container .ldc-ticket:is(:hover, :focus-visible):not(:disabled, [aria-disabled="true"]) {
+  filter: brightness(1.08) drop-shadow(0 0 4px color-mix(in srgb, var(--lsb-halo, currentColor) 44%, transparent));
+}
+
+#lichsoma-daily-calendar-container .ldc-ticket:focus-visible .ldc-ticket-event {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ldc-ticket .ldc-ticket-body {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  background: var(--ticket-paper);
+  padding: 9px 13px 8px;
+  -webkit-clip-path: polygon(0 0, calc(100% - 13px) 0, 100% 13px, 100% 100%, 9px 100%, 0 calc(100% - 9px));
+  clip-path: polygon(0 0, calc(100% - 13px) 0, 100% 13px, 100% 100%, 9px 100%, 0 calc(100% - 9px));
+}
+
+.ldc-ticket .ldc-ticket-month {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 0;
+  inset-inline-start: 11px;
+  padding: 3px 8px;
+  transform: rotate(-4deg);
+  background: var(--ticket-accent);
+  color: var(--ticket-stamp);
+  font-size: 14px;
+  font-weight: 820;
+  letter-spacing: .045em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ldc-ticket .ldc-ticket-weekday {
+  color: var(--ticket-accent);
+  text-align: start;
+  font-size: 11px;
+  font-weight: 720;
+  letter-spacing: .055em;
+  text-transform: uppercase;
+}
+
+.ldc-ticket .ldc-ticket-terminal-date { display: none; }
+
+.ldc-ticket .ldc-ticket-main {
+  display: flex;
+  align-items: end;
+  gap: 10px;
+  min-width: 0;
+  padding-inline-end: 41px;
+}
+
+.ldc-ticket .ldc-ticket-date {
+  font-size: 58px;
+  font-weight: 760;
+  line-height: .82;
+  letter-spacing: -.075em;
+}
+
+.ldc-ticket .ldc-ticket-clock {
+  display: grid;
+  gap: 2px;
+  font-size: 12px;
+  line-height: 1.2;
+  min-width: 0;
+}
+
+.ldc-ticket :is(.ldc-ticket-month, .ldc-ticket-weekday, .ldc-ticket-date, time) {
+  font-family: var(--ticket-display-font);
+}
+
+.ldc-ticket .ldc-ticket-conditions {
+  font-family: var(--ticket-display-font);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ldc-ticket .ldc-ticket-clock time {
+  font-size: 20px;
+  font-weight: 680;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.04em;
+  white-space: nowrap;
+}
+
+.ldc-clock-12h { display: none; }
+body:is([data-ldc-theme="terminal-green"], [data-ldc-theme="terminal-red"]) .ldc-ticket .ldc-clock-24h,
+.ldc-day-transition[data-style="terminal"] .ldc-clock-24h {
+  display: none;
+}
+body:is([data-ldc-theme="terminal-green"], [data-ldc-theme="terminal-red"]) .ldc-ticket .ldc-clock-12h,
+.ldc-day-transition[data-style="terminal"] .ldc-clock-12h {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .22em;
+  white-space: nowrap;
+}
+/* Reserve the width of four full digits and the colon even when Mona12 uses a narrow 1. */
+body:is([data-ldc-theme="terminal-green"], [data-ldc-theme="terminal-red"]) .ldc-ticket:not(.ldc-ticket-custom-font) .ldc-clock-12h-number {
+  min-inline-size: 2.4em;
+  text-align: center;
+}
+.ldc-clock-meridiem {
+  font-size: .44em;
+  font-weight: 650;
+  letter-spacing: 0;
+  line-height: 1;
+}
+
+.ldc-clock-final-value {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.ldc-ticket .ldc-ticket-event {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+  line-height: 1.35;
+  text-align: start;
+  overflow: hidden;
+  white-space: nowrap;
+  border-top: 1px dashed currentColor;
+  padding-top: 5px;
+  color: var(--ticket-accent);
+  font-size: 12px;
+  font-weight: 560;
+}
+
+.ldc-ticket-when:empty { display: none; }
+.ldc-ticket-when {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+.ldc-ticket-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  letter-spacing: -.015em;
+}
+
+.ldc-ticket .ldc-ticket-counter {
+  position: absolute;
+  top: 29px;
+  inset-inline-end: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  min-height: 36px;
+  max-width: 74px;
+  padding: 4px 6px 5px 8px;
+  border-inline-start: 2px dotted var(--ticket-stamp);
+  background: var(--ticket-accent);
+  color: var(--ticket-stamp);
+  line-height: 1.1;
+  border-radius: 1px 5px 1px 1px;
+  box-shadow: 2px 3px #0005;
+  overflow-wrap: anywhere;
+}
+
+.ldc-ticket-counter-prefix { font-size: 10px; font-weight: 650; }
+.ldc-ticket-counter strong { font-size: 15px; font-weight: 680; }
+
+/* Reserve four control rows for the ticket and its gap to scene navigation. */
+body[data-ldc-theme="simple"] #ui-left:has(> #ui-left-column-1 > #scene-controls) #ui-left-column-2 > #lichsoma-daily-calendar-container {
+  --ldc-simple-ticket-width: 240px;
+  --ldc-simple-ticket-height: 132px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  box-sizing: border-box;
+  min-block-size: calc(4 * (var(--control-size, 32px) + 8px));
+  margin-block-end: 0;
+}
+body[data-ldc-theme="simple"] #lichsoma-daily-calendar-container .ldc-ticket {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-self: start;
+  box-sizing: border-box;
+  width: var(--ldc-simple-ticket-width, min(280px, calc(100% + 4px)));
+  block-size: var(--ldc-simple-ticket-height, 132px);
+  margin-block-start: 4px;
+  margin-block-end: 7px;
+  padding: 13px 6px 0 0;
+  transform: rotate(2deg);
+  transform-origin: top left;
+}
+body[data-ldc-theme="simple"] .ldc-ticket .ldc-ticket-month {
+  inset-block-start: -4px;
+  transform: rotate(-2deg);
+  transform-origin: top left;
+}
+body[data-ldc-theme="simple"] .ldc-ticket .ldc-ticket-body {
+  align-self: stretch;
+  grid-template-rows: 1fr auto;
+  padding-top: 11px;
+  border-radius: 10px 0 0 2px;
+  clip-path: none;
+  box-shadow: inset 0 0 0 1px var(--ticket-outline);
+}
+body[data-ldc-theme="simple"] .ldc-ticket .ldc-ticket-main {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  padding-inline-end: 0;
+  min-height: 55px;
+}
+body[data-ldc-theme="simple"] .ldc-ticket .ldc-ticket-date {
+  padding-block: 2px 7px;
+  font-size: 62px;
+  font-weight: 860;
+  font-variant-numeric: tabular-nums;
+}
+body[data-ldc-theme="simple"] .ldc-ticket .ldc-ticket-clock {
+  gap: 3px;
+  padding: 2px 0 2px 8px;
+  border-inline-start: 1px solid color-mix(in srgb, var(--ticket-accent) 50%, transparent);
+}
+body[data-ldc-theme="simple"] .ldc-ticket .ldc-ticket-counter {
+  top: auto;
+  bottom: 9px;
+  min-height: 0;
+  transform: rotate(-3deg);
+}
+body[data-ldc-theme="simple"] .ldc-ticket .ldc-ticket-event { padding-inline-end: 72px; }
+
+body[data-ldc-theme="simple"][data-ldc-ui-theme="dark"] #lichsoma-daily-calendar-container .ldc-ticket {
+  --ticket-paper: #1b1a23;
+  --ticket-ink: #e8e5df;
+  --ticket-accent: #d7b78b;
+  --ticket-outline: #776966;
+  --ticket-stamp: #0f0e16;
+  --ticket-flashback: #e8b4d1;
+  --ticket-flashback-ink: #3a2032;
+}
+
+body[data-ldc-theme="terminal-green"] #lichsoma-daily-calendar-container .ldc-ticket {
+  --ticket-paper: #0c1b14;
+  --ticket-ink: #8fffc7;
+  --ticket-accent: #baffdd;
+  --ticket-outline: #5c9577;
+  --ticket-stamp: #060e0c;
+}
+body[data-ldc-theme="terminal-red"] #lichsoma-daily-calendar-container .ldc-ticket {
+  --ticket-paper: #1f0d10;
+  --ticket-ink: #ff9b9b;
+  --ticket-accent: #ffd0d0;
+  --ticket-outline: #9c6568;
+  --ticket-stamp: #100708;
+}
+
+body:is([data-ldc-theme="terminal-green"], [data-ldc-theme="terminal-red"]) #lichsoma-daily-calendar-container .ldc-ticket {
+  width: 250px;
+  height: 120px;
+  padding: 0;
+  transform: none;
+}
+
+body:is([data-ldc-theme="terminal-green"], [data-ldc-theme="terminal-red"]) #lichsoma-daily-calendar-container .ldc-ticket:not(.ldc-ticket-custom-font) {
+  font-size: 14px;
+  font-weight: 400;
+}
+
+body:is([data-ldc-theme="terminal-green"], [data-ldc-theme="terminal-red"]) .ldc-ticket:not(.ldc-ticket-custom-font)
+:is(.ldc-ticket-terminal-date, .ldc-ticket-event, .ldc-ticket-counter-prefix, .ldc-ticket-counter strong, .ldc-ticket-conditions) {
+  font-size: 14px;
+  font-weight: 400;
+}
+
+body:is([data-ldc-theme="terminal-green"], [data-ldc-theme="terminal-red"]) .ldc-ticket .ldc-ticket-body {
+  position: relative;
+  isolation: isolate;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+  background: var(--ticket-outline);
+}
+
+body:is([data-ldc-theme="terminal-green"], [data-ldc-theme="terminal-red"]) .ldc-ticket .ldc-ticket-body::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  pointer-events: none;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%);
+  background: repeating-linear-gradient(0deg, transparent 0 3px, #0001 3px 4px), var(--ticket-paper);
+}
+
+body:is([data-ldc-theme="terminal-green"], [data-ldc-theme="terminal-red"]) .ldc-ticket :is(.ldc-ticket-month, .ldc-ticket-weekday, .ldc-ticket-date) { display: none; }
+body:is([data-ldc-theme="terminal-green"], [data-ldc-theme="terminal-red"]) .ldc-ticket .ldc-ticket-terminal-date {
+  display: block;
+  color: var(--ticket-accent);
+  font-size: 13px;
+  font-weight: 560;
+  font-variant-numeric: tabular-nums;
+}
+body:is([data-ldc-theme="terminal-green"], [data-ldc-theme="terminal-red"]) .ldc-ticket .ldc-ticket-main { padding: 0; }
+body:is([data-ldc-theme="terminal-green"], [data-ldc-theme="terminal-red"]) .ldc-ticket .ldc-ticket-clock {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+  width: 100%;
+}
+body:is([data-ldc-theme="terminal-green"], [data-ldc-theme="terminal-red"]) .ldc-ticket .ldc-ticket-clock time {
+  color: var(--ticket-accent);
+  font-size: 30px;
+  line-height: 1;
+}
+body:is([data-ldc-theme="terminal-green"], [data-ldc-theme="terminal-red"]) .ldc-ticket:not(.ldc-ticket-custom-font) .ldc-ticket-clock time {
+  font-size: 28px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+body:is([data-ldc-theme="terminal-green"], [data-ldc-theme="terminal-red"]) .ldc-ticket .ldc-ticket-conditions {
+  color: var(--ticket-accent);
+  border-inline-start: 1px solid var(--ticket-ink);
+  padding-inline-start: 7px;
+}
+/* The terminal date and day index share the top status row. */
+body:is([data-ldc-theme="terminal-green"], [data-ldc-theme="terminal-red"]) #lichsoma-daily-calendar-container .ldc-ticket {
+  & .ldc-ticket-body { height: 100%; box-sizing: border-box; padding-block: 14px; gap: 10px; align-content: space-between; }
+  & .ldc-ticket-terminal-date {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  &:not(.ldc-no-counter) .ldc-ticket-terminal-date { margin-inline-end: 78px; }
+  & .ldc-ticket-counter {
+    top: 14px;
+    inset-inline-end: 13px;
+    min-height: 0;
+    max-width: 74px;
+    padding: 0;
+    border: none;
+    background: none;
+    box-shadow: none;
+    color: var(--ticket-accent);
+    line-height: 1.25;
+    white-space: nowrap;
+    text-transform: uppercase;
+    gap: 0;
+  }
+  & .ldc-ticket-counter::before { content: "["; }
+  & .ldc-ticket-counter::after { content: "]"; }
+  & .ldc-ticket-counter-prefix { margin-inline-end: 4px; }
+  & .ldc-ticket-counter strong { overflow: hidden; text-overflow: ellipsis; }
+  &.ldc-ticket-flashback .ldc-ticket-counter { color: var(--ticket-ink); }
+}
+.ldc-ticket.ldc-ticket-flashback .ldc-ticket-counter {
+  background: var(--ticket-flashback);
+  color: var(--ticket-flashback-ink);
+}
+
+/* The date dial overlaps the console edge. The agenda and day counter share
+ * the lower rail, so the ticket still reads as one object at sidebar width. */
+body[data-ldc-theme="orbital"] #lichsoma-daily-calendar-container .ldc-ticket {
+  --ticket-ink: var(--ldc-text);
+  --ticket-accent: var(--ldc-accent);
+  --ticket-stamp: var(--ldc-accent);
+  --ticket-flashback: #e8b4d1;
+  --ticket-flashback-ink: #3a2032;
+  --ldc-instrument-dial: 84px;
+  display: grid;
+  grid-template-columns: var(--ldc-instrument-dial) minmax(0, 1fr) auto;
+  grid-template-rows: 82px 24px;
+  align-items: center;
+  column-gap: 6px;
+  row-gap: 4px;
+  box-sizing: border-box;
+  width: 240px;
+  height: 120px;
+  padding: 5px 8px 5px 0;
+  transform: none;
+  isolation: isolate;
+}
+
+body[data-ldc-theme="orbital"] .ldc-ticket::before {
+  --ldc-frame-stroke: var(--ldc-border);
+  --ldc-frame-fill: linear-gradient(150deg, #1d3856, #101f32 62%);
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border: 1px solid var(--ldc-frame-stroke);
+  clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 0 100%);
+  background:
+    linear-gradient(45deg, transparent calc(50% - 1px), var(--ldc-frame-stroke) calc(50% - 1px) 50%, transparent 50%) top right / 9px 9px no-repeat border-box,
+    var(--ldc-frame-fill);
+}
+
+body[data-ldc-theme="orbital"] .ldc-ticket:hover::before {
+  --ldc-frame-stroke: var(--ldc-hover-border);
+  --ldc-frame-fill: linear-gradient(150deg, #254563, #152740 62%);
+}
+
+body[data-ldc-theme="orbital"] .ldc-ticket :is(.ldc-ticket-body, .ldc-ticket-main) { display: contents; }
+
+body[data-ldc-theme="orbital"] .ldc-ticket .ldc-ticket-month {
+  position: relative;
+  grid-area: 1 / 1;
+  place-self: center stretch;
+  inset: auto;
+  margin-block-end: calc(var(--ldc-instrument-dial) * .45);
+  line-height: 1;
+  padding: 0;
+  transform: none;
+  background: transparent;
+  color: var(--ldc-muted);
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 0;
+}
+
+body[data-ldc-theme="orbital"] .ldc-ticket .ldc-ticket-date {
+  grid-area: 1 / 1;
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: var(--ldc-instrument-dial);
+  box-sizing: border-box;
+  padding-block-start: 14px;
+  border-radius: 50%;
+  border: 1px solid #5c8da6;
+  background: radial-gradient(ellipse at 34% 32%, #294b6e, #12243a 76%);
+  box-shadow: inset 0 0 0 3px #081120, inset 0 0 0 4px #416584;
+  color: var(--ldc-text);
+  font-size: calc(var(--ldc-instrument-dial) * .49);
+  font-weight: 820;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.055em;
+}
+
+body[data-ldc-theme="orbital"] .ldc-ticket.ldc-long-month .ldc-ticket-month {
+  font-size: 8px;
+}
+
+/* Center the visible Reggae One glyphs while keeping the dial and progress arc fixed.
+   The 1 has wider side bearings, especially on its right. */
+body[data-ldc-theme="orbital"] .ldc-ticket:not(.ldc-ticket-custom-font) .ldc-ticket-date {
+  padding-inline-end: .055em;
+}
+body[data-ldc-theme="orbital"] .ldc-ticket:not(.ldc-ticket-custom-font)[data-day^="1"] .ldc-ticket-date {
+  padding-inline-end: .115em;
+}
+body[data-ldc-theme="orbital"] .ldc-ticket:not(.ldc-ticket-custom-font)[data-day$="1"] .ldc-ticket-date {
+  padding-inline-start: .165em;
+}
+
+body[data-ldc-theme="orbital"] .ldc-ticket :is(.ldc-ticket-month, .ldc-ticket-date) {
+  inset-inline-start: -6px;
+}
+
+body[data-ldc-theme="orbital"] .ldc-ticket .ldc-ticket-date::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  background: conic-gradient(var(--ldc-accent) 0turn var(--ldc-day-progress, 0turn), transparent var(--ldc-day-progress, 0turn) 1turn);
+  mask-image: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+  pointer-events: none;
+}
+
+body[data-ldc-theme="orbital"] .ldc-ticket .ldc-ticket-clock {
+  grid-area: 1 / 2 / 2 / 4;
+  grid-template-areas: "weekday" "time" "conditions";
+  gap: 3px;
+  padding: 0 2px;
+}
+
+body[data-ldc-theme="orbital"] .ldc-ticket .ldc-ticket-weekday {
+  grid-area: weekday;
+  color: var(--ldc-muted);
+  font-size: 12px;
+}
+
+body[data-ldc-theme="orbital"] .ldc-ticket .ldc-ticket-clock time {
+  grid-area: time;
+  color: var(--ldc-accent);
+  font-size: 31px;
+  font-weight: 750;
+  line-height: 1;
+}
+
+body[data-ldc-theme="orbital"] .ldc-ticket .ldc-ticket-conditions {
+  grid-area: conditions;
+  color: var(--ldc-text);
+  font-size: 12px;
+}
+
+body[data-ldc-theme="orbital"] .ldc-ticket::after {
+  content: "";
+  grid-area: 2 / 1 / 3 / 4;
+  align-self: start;
+  margin-inline-start: 17px;
+  border-top: 1px dashed var(--ldc-border);
+}
+
+body[data-ldc-theme="orbital"] .ldc-ticket .ldc-ticket-event {
+  grid-area: 2 / 1 / 3 / 3;
+  margin-inline-start: 17px;
+  padding: 5px 0 0;
+  border: 0;
+  color: var(--ldc-text);
+  font-size: 12px;
+}
+
+body[data-ldc-theme="orbital"] .ldc-ticket .ldc-ticket-counter {
+  position: static;
+  grid-area: 2 / 3;
+  gap: 3px;
+  min-height: 0;
+  max-width: 84px;
+  margin-block-start: 4px;
+  padding: 2px 5px;
+  border: 1px solid var(--ldc-border);
+  border-radius: 2px;
+  background: var(--ldc-button-bg);
+  color: var(--ticket-stamp);
+  box-shadow: none;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+body[data-ldc-theme="orbital"] .ldc-ticket .ldc-ticket-counter strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 12px;
+}
+body[data-ldc-theme="orbital"] .ldc-ticket.ldc-ticket-flashback .ldc-ticket-counter {
+  border-color: var(--ticket-flashback);
+  background: var(--ticket-flashback);
+  color: var(--ticket-flashback-ink);
+}
+
+#lichsoma-daily-calendar-container .ldc-no-counter .ldc-ticket-counter,
+.ldc-face { display: none; }
+body[data-ldc-theme="simple"] .ldc-ticket.ldc-no-counter .ldc-ticket-event { padding-inline-end: 0; }
+
+body[data-ldc-theme="orbital"] .ldc-ticket.ldc-no-counter .ldc-ticket-event { grid-column-end: -1; }
+
+/* Illustrated clock faces share the schedule content and its tooltip. */
+body:is([data-ldc-theme="gothic-horror"], [data-ldc-theme="fantasy"]) #lichsoma-daily-calendar-container .ldc-ticket {
+  width: 240px;
+  height: 140px;
+  box-sizing: border-box;
+  padding: 0;
+  transform: none;
+  background: transparent;
+  box-shadow: none;
+  isolation: isolate;
+  filter: drop-shadow(0 3px 3px #0006);
+  & > .ldc-ticket-month, & > .ldc-ticket-counter, & .ldc-ticket-main,
+  & .ldc-ticket-terminal-date { display: none; }
+  & .ldc-ticket-body { display: contents; }
+  & .ldc-ticket-event {
+    justify-content: center;
+    align-items: center;
+    color: var(--ticket-accent);
+    font: 400 13px/1.35 var(--ticket-display-font);
+    box-sizing: border-box;
+    height: 26px;
+    padding: 4px 10%;
+    border: 0;
+  }
+  & .ldc-ticket-title { color: var(--ticket-ink); }
+  & .ldc-face { width: 100%; height: auto; pointer-events: none; }
+  & .ldc-face svg { display: block; width: 100%; height: auto; }
+  & .ldc-face [data-event]:empty { display: none; }
+  & .ldc-face text { font-family: var(--ticket-display-font); font-synthesis: none; }
+}
+body[data-ldc-theme="gothic-horror"] #lichsoma-daily-calendar-container .ldc-ticket {
+  --ticket-ink: #e4e3e3;
+  --ticket-accent: #c5c7d2;
+  --ldc-blood: url("./chronicle/wash.svg");
+  &::before, &::after { display: none; }
+
+  & .ldc-face.gothic-horror {
+    position: relative;
+    display: grid;
+    grid-template-columns: 110px minmax(0, 1fr);
+    column-gap: 4px;
+    height: 110px;
+    align-items: center;
+    text-align: center;
+    isolation: isolate;
+
+    /* Recessed panel and spatter behind the rose window. */
+    &::before, &::after {
+      content: "";
+      position: absolute;
+      inset: 6px 0 2px 77px;
+      z-index: -1;
+      clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+    }
+    &::before {
+      background: linear-gradient(to top, #40101f, #19181f 33%, #201e26 80%, #491020);
+      border: 1px solid #815267;
+      box-shadow: inset 0 0 0 3px #15121a, inset 0 0 0 4px #56404a;
+    }
+    &::after {
+      background: linear-gradient(130deg, #9d0c34, #d22844);
+      mask: var(--ldc-blood) right -10px top -6px / 67% auto no-repeat;
+      opacity: .62;
+    }
+  }
+  & .ldc-cathedral-dial {
+    position: relative;
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      mask: var(--ldc-blood) left -12px bottom -7px / 63% auto no-repeat;
+      background: #aa183a;
+      opacity: .86;
+    }
+  }
+  & .ldc-cathedral-readout {
+    position: relative;
+    top: 2px;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 102px;
+    gap: 2px;
+    margin-right: 7px;
+    min-width: 0;
+    color: var(--ticket-accent);
+    font: 500 12px/1.35 var(--ticket-font);
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: url("./chronicle/leather.svg");
+      mix-blend-mode: luminosity;
+      opacity: .06;
+    }
+    & > span {
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    & [data-date] {
+      color: #eee7eb;
+      font-weight: 600;
+      letter-spacing: .02em;
+      line-height: 1.25;
+    }
+    & [data-time] {
+      font-size: 28px;
+      line-height: 1.05;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: #f5f2f4;
+      letter-spacing: .03em;
+    }
+    & [data-event]:not(:empty) {
+      width: 97px;
+      color: #fff2f4;
+      font: 400 16px/22px var(--ticket-display-font);
+      background: url("./chronicle/cathedral-brush.svg") center / 100% 100% no-repeat;
+    }
+  }
+  &:not(.ldc-ticket-custom-font) .ldc-cathedral-readout {
+    font: 400 15px/1.2 var(--ticket-display-font);
+    & [data-date] { font-weight: 400; }
+  }
+  &.ldc-no-counter .ldc-cathedral-readout { gap: 6px; }
+  &.ldc-ticket-flashback .ldc-cathedral-readout [data-event] { color: #ffe2c8; }
+
+  & .ldc-ticket-event {
+    position: relative;
+    margin-top: 4px;
+    padding-inline: 16px;
+    font-size: 15px;
+    background: #1a1821;
+    border-block: 1px solid #743249;
+    box-shadow: inset 0 0 17px #530c24;
+    clip-path: polygon(0 50%, 8px 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 8px 100%);
+    &::before, &::after {
+      content: "";
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      transform: rotate(45deg);
+      background: #c24c62;
+    }
+    &::before { left: 9px; }
+    &::after { right: 9px; }
+  }
+}
+body[data-ldc-theme="fantasy"] #lichsoma-daily-calendar-container .ldc-ticket {
+  --ticket-accent: #84ecdd;
+  --ticket-ink: #ece8f7;
+  padding-bottom: 5px;
+  & .ldc-face.fantasy { display: block; }
+  &::before, &::after {
+    content: "";
+    position: absolute;
+    inset: 30% 0 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+  &::before { background: url("./chronicle/astral-frame.svg") center/100% 100% no-repeat; }
+  &::after {
+    inset: 0;
+    z-index: 0;
+    /* Follow the dial, the beveled panel and the schedule rail. */
+    clip-path: polygon(5px 42px,10px 25px,23px 12px,41px 4px,224px 4px,238px 17px,
+      238px 90px,234px 95px,234px 130px,224px 139px,16px 139px,5px 130px);
+    background: url("./chronicle/ether.svg") 65% 55%/126% 116% no-repeat,
+      radial-gradient(ellipse at 10% 90%,#7467cc64,transparent 48%),
+      radial-gradient(ellipse at 95% 12%,#42babe54,transparent 43%);
+    mix-blend-mode: screen;
+    opacity: .8;
+  }
+  & .ldc-face [data-conditions] {
+    position: absolute;
+    inset: 70px 6px auto 108px;
+    z-index: 1;
+    color: var(--ticket-accent);
+    font: 400 14px/1.45 var(--ticket-display-font);
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  & .ldc-face [data-event]:not(:empty) {
+    position: absolute;
+    z-index: 1;
+    bottom: 7px;
+    right: 13px;
+    box-sizing: border-box;
+    width: 65px;
+    border-left: 1px solid #827096;
+    color: #a7f6eb;
+    font: 400 13px/1.35 var(--ticket-display-font);
+    text-align: center;
+    letter-spacing: .025em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  /* Center the time and title together in the space before the day divider. */
+  &:not(.ldc-no-counter) .ldc-ticket-event {
+    padding: 4px 83px 3px 18px;
+    &::before { left: 8%; right: 8%; }
+  }
+  & .ldc-ticket-event {
+    position: relative;
+    height: 27px;
+    padding-block: 5px 4px;
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0 12% auto;
+      height: 1px;
+      background: linear-gradient(90deg,transparent,#9c9acb 24% 76%,transparent);
+    }
+  }
+    &::after { animation: ldc-ether 10s ease-in-out infinite alternate; }
+}
+@keyframes ldc-ether {
+  from { background-position: 0% 30%, center, center; opacity: .58; }
+  to { background-position: 100% 80%, center, center; opacity: .88; }
+}
+
+body[data-ldc-theme="simple"][data-ldc-palette="detective"] #lichsoma-daily-calendar-container .ldc-ticket {
+  --ticket-paper:#f6efdc; --ticket-ink:#202d40; --ticket-accent:#883529; --ticket-outline:#806c50;
+  --ticket-stamp:#fff9eb; --ticket-flashback:#922c29; --ticket-flashback-ink:#fff9eb;
+}
+body[data-ldc-theme="simple"][data-ldc-palette="neon"] #lichsoma-daily-calendar-container .ldc-ticket {
+  --ticket-paper:#1a1231; --ticket-ink:#f6efff; --ticket-accent:#61f4ff; --ticket-outline:#9872b3;
+  --ticket-stamp:#160f29; --ticket-flashback:#ff8ca8; --ticket-flashback-ink:#160f29;
+}
+
+body[data-ldc-palette="detective"] #lichsoma-daily-calendar-container .ldc-ticket-body {
+  border-radius:1px; background-image:repeating-linear-gradient(transparent 0 calc(1.5em - 1px),#594f3617 calc(1.5em - 1px) 1.5em),linear-gradient(#f6efdca3,#f6efdca3),url("./paper/notebook.svg");background-size:cover;background-position:center 8%;
+  box-shadow:inset 0 0 0 3px var(--ticket-paper),inset 0 0 0 4px var(--ticket-outline),0 4px 9px #150e0636;
+}
+body[data-ldc-palette="detective"] #lichsoma-daily-calendar-container .ldc-ticket:not(.ldc-ticket-custom-font) {
+  --ticket-font:"LDC Pretendard",LDCCJK,sans-serif;
+  --ticket-display-font:LSDetective,LDC-Case,var(--ticket-font);
+}
+
+/* One grid for the existing date, live clock and agenda. Keep the clock nodes
+   intact so changing palettes during a time transition needs no re-render. */
+body[data-ldc-theme="simple"][data-ldc-palette="neon"] #lichsoma-daily-calendar-container .ldc-ticket {
+  transform:none;
+  padding:12px 14px 0;gap:0;
+  grid-template-columns:86px minmax(0,1fr) auto;
+  grid-template-rows:19px 37px 19px 1fr 37px;
+  align-items:center;
+  background:linear-gradient(transparent calc(100% - 37px),#0909209c 0),linear-gradient(118deg,#291533,#12172f 83%);
+  border-radius:3px 22px;
+  box-shadow:inset 0 2px #54edff,inset 0 0 0 1px #745785,0 0 14px #19e2ff18;
+  &:not(.ldc-ticket-custom-font) {
+    --ticket-font:"LDC Pretendard","LDC Zen Kaku Gothic New",var(--ldc-font-fallback);
+    --ticket-display-font:var(--ldc-display-font);
+    & :is(.ldc-ticket-month,.ldc-ticket-weekday) {font-family:var(--ldc-display-font)}
+  }
+  & :is(.ldc-ticket-body,.ldc-ticket-main,.ldc-ticket-clock) {display:contents}
+  & .ldc-ticket-date {
+    grid-area:1/1/4/2;padding:0;line-height:1;
+    color:#66faff;text-shadow:0 0 14px #34d5ff66;font-size:60px;letter-spacing:-.04em;
+  }
+  & :is(.ldc-ticket-month,.ldc-ticket-weekday) {
+    grid-area:1/2/2/-1;color:#ff88dc;font-size:12px;letter-spacing:.02em;
+  }
+  & .ldc-ticket-month {position:static;transform:none;padding:0;background:none}
+  & .ldc-ticket-weekday {justify-self:end}
+  & time {grid-area:2/2/3/-1;font-size:32px;font-weight:750;line-height:1;letter-spacing:.05em}
+  & .ldc-ticket-conditions {grid-area:3/2/4/-1;font-size:13px;font-weight:600}
+  & .ldc-ticket-event {
+    grid-area:5/1/6/3;align-items:center;color:#e6dff9;padding:0;border:0;font-size:13px;
+  }
+  &.ldc-no-counter .ldc-ticket-event {grid-column-end:-1}
+  &:not(.ldc-no-counter) .ldc-ticket-counter {
+    position:static;grid-area:5/3/6/4;align-items:center;transform:none;
+    margin-inline-start:8px;border:none;box-shadow:none;padding:0;
+    color:#fc8bd5;background:none;white-space:nowrap;text-transform:uppercase;
+    max-width:92px;overflow:hidden;
+    & :is(strong,.ldc-ticket-counter-prefix) {font-size:13px;font-weight:800}
+  }
+  &.ldc-ticket-flashback .ldc-ticket-counter {color:var(--ticket-flashback)}
+}
+
+body:is([data-ldc-palette=neon],[data-ldc-palette=orbital],[data-ldc-palette=detective]) #lichsoma-daily-calendar-container .ldc-ticket:not(.ldc-ticket-custom-font) {
+  & :is(.ldc-ticket-date,.ldc-ticket-month,.ldc-ticket-weekday,time,.ldc-clock-24h,.ldc-ticket-counter,.ldc-ticket-counter strong) {
+    font-family:var(--ticket-display-font);font-weight:700;font-synthesis:none;
+  }
+  & :is(.ldc-ticket-event,.ldc-ticket-title) {font-family:var(--ticket-font);font-weight:600}
+}
+body[data-ldc-palette=orbital] #lichsoma-daily-calendar-container .ldc-ticket:not(.ldc-ticket-custom-font) .ldc-clock-24h {font-size:35px}
+
+/* Fit the widest two Orbitron digits inside the 86px date column. */
+body[data-ldc-palette=neon] #lichsoma-daily-calendar-container .ldc-ticket:not(.ldc-ticket-custom-font) .ldc-ticket-date {font-size:51px}
+
+/* Period and weather share the display stack on both ticket and clock faces.
+   Custom tickets resolve --ticket-display-font to the user's family. */
+#lichsoma-daily-calendar-container .ldc-ticket :is(.ldc-ticket-conditions,.ldc-face [data-conditions]) {
+  font-family:var(--ticket-display-font);
+}
+body:is([data-ldc-palette=neon],[data-ldc-palette=orbital],[data-ldc-palette=detective]) #lichsoma-daily-calendar-container .ldc-ticket:not(.ldc-ticket-custom-font) .ldc-ticket-conditions {
+  font-weight:700;
+  font-synthesis:none;
+}
+
+/* Allow room for English afternoon labels without shrinking custom fonts. */
+body[data-ldc-theme="gothic-horror"] #lichsoma-daily-calendar-container .ldc-ticket:lang(en):not(.ldc-ticket-custom-font) .ldc-cathedral-readout [data-conditions] {
+  font-size:14px;
+  letter-spacing:-.025em;
+}
+body[data-ldc-palette=neon] #lichsoma-daily-calendar-container .ldc-ticket:lang(en):not(.ldc-ticket-custom-font) .ldc-ticket-conditions {
+  font-size:12px;
+}
+
+body[data-ldc-theme="fantasy"] #lichsoma-daily-calendar-container .ldc-ticket:not(.ldc-ticket-custom-font) .ldc-face.fantasy {
+  & :is(text, [data-event], [data-conditions]) {font-weight:400;font-synthesis:none}
+  & [data-time] {font-size:30px}
+  & [data-conditions] {font-size:12px}
+}

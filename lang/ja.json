@@ -1,0 +1,153 @@
+{
+  "LICHSOMA": {
+    "DAILY_CALENDAR": {
+      "SceneControlTitle": "日付・時刻",
+      "NotifyGMOnly": "日付と時刻を変更できるのはGMのみです。",
+      "EnableCalendar": "カレンダーを有効にする",
+      "EnableCalendarHint": "画面左上に日めくりカレンダーを表示し、タスクバーに日付を表示できます。",
+      "BaseCalendarDate": "カレンダーの基準日（YYYY/MM/DD）",
+      "BaseCalendarDateHint": "1日目にあたる日付を西暦4桁の年・月・日の順に入力してください。例：2000/01/01",
+      "Settings": {
+        "Storage": {
+          "Key": "GM予定保存キー",
+          "KeepKey": "GM専用の予定と天候予約を開くためのキーです。現在のGMのブラウザーに保存されます。他のGMや別のブラウザーでも使えるよう、キーを別途保管してください。",
+          "EnterKey": "このワールドのGM専用の予定と天候予約を開くには、保存キーを入力してください。",
+          "SaveKey": "キーを保存",
+          "Unlock": "GM専用の予定のロックを解除",
+          "Close": "閉じる",
+          "InvalidKey": "このワールドのGM予定保存キーと一致しません。"
+        },
+        "Reset": {
+          "Button": "リセット",
+          "Key": {
+            "Title": "GM予定保存キー",
+            "Button": "キーの管理"
+          },
+          "Failed": "リセット中にエラーが発生しました。",
+          "Events": {
+            "Title": "予定をリセット",
+            "Confirm": "このワールドの公開予定とGM専用の予定をすべて削除しますか？",
+            "Done": "カレンダーの予定をリセットしました。"
+          },
+          "Weather": {
+            "Title": "天候予約をリセット",
+            "Confirm": "すべての日付・時間帯の天候予約を削除しますか？",
+            "Done": "天候予約をリセットしました。"
+          }
+        },
+        "Theme": {
+          "Name": "テーマ",
+          "Inherited": "Speaker Selectorのテーマを使用中です。テーマは自動で適用されます。",
+          "Hint": "Speaker Selectorが有効な間はテーマを変更できません。単独使用時のシンプルテーマはFoundryの設定に従います。ウェブフォントの設定は保持されます。",
+          "Simple": "シンプル（Foundry に合わせる）",
+          "DarkSimple": "シンプルダーク",
+          "SimpleWhite": "シンプルライト",
+          "RetroTerminal": "ターミナルグリーン",
+          "TerminalRed": "ターミナルレッド",
+          "Detective": "ディテクティブ",
+          "Neon": "ネオン",
+          "Gothic": "ゴシックホラー",
+          "Grimoire": "ファンタジー",
+          "SciFi": "オービタル"
+        },
+        "WebfontCSS": {
+          "Title": "カレンダーのウェブフォントCSS設定",
+          "EditButton": "ウェブフォントCSSを編集",
+          "CSSLabel": "CSSコード",
+          "Saved": "カレンダーのウェブフォントCSSを保存しました。",
+          "SaveFailed": "カレンダーのウェブフォントCSSを保存できませんでした。"
+        },
+        "CalendarWebfont": {
+          "Name": "カレンダーのウェブフォント",
+          "Hint": "フォント名、太さ、スタイル、可変軸には、CSS内の各項目の最初の宣言を使用します。"
+        }
+      },
+      "Panel": {
+        "Time": "時間帯",
+        "DayCount": "{day}日目",
+        "PrevDay": "前日",
+        "DayControls": "左クリックで08:00に移動・Shift＋左クリックで24時間移動・右クリックで時刻を指定",
+        "NextDay": "翌日",
+        "PrevTime": "前の時間帯",
+        "NextTime": "次の時間帯",
+        "Morning": "午前",
+        "Afternoon": "午後",
+        "LateNight": "深夜"
+      },
+      "Weekdays": {
+        "Sunday": "日曜日",
+        "Monday": "月曜日",
+        "Tuesday": "火曜日",
+        "Wednesday": "水曜日",
+        "Thursday": "木曜日",
+        "Friday": "金曜日",
+        "Saturday": "土曜日"
+      },
+      "Clock": {
+        "SetTime": "時刻の設定",
+        "SetDateTime": "日付・時刻の変更",
+        "FlashbackFilter": "回想の演出",
+        "FilterGray": "モノクロ",
+        "FilterSepia": "セピア",
+        "TrackDays": "経過日数を表示",
+        "TrackDaysHint": "基準日を1日目として表示します。無効にしても基準日と予定は保持されます。",
+        "TicketFont": "日めくりのフォント",
+        "TicketFontHint": "日めくりには標準フォントを使うか、カレンダーに設定済みのウェブフォントCSSを適用できます。",
+        "TicketFontReadable": "標準（読みやすさ優先）",
+        "TicketFontCustom": "設定済みのウェブフォントCSS",
+        "morning": "午前",
+        "afternoon": "午後",
+        "latenight": "深夜",
+        "Date": "日付",
+        "Time": "時刻",
+        "Apply": "適用",
+        "Flashback": "回想",
+        "StartFlashback": "回想を開始",
+        "EndFlashback": "回想を終了",
+        "InvalidDate": "有効な日付と時刻を入力してください。本編では1日目より前に移動できません。",
+        "EventConflict": "予定が変更または削除されました。未保存の内容をコピーしてから予定を開き直してください。",
+        "SaveError": "カレンダーの変更を保存できませんでした。",
+        "OpenAgenda": "月間カレンダーを開く",
+        "Month": "月間カレンダー",
+        "Close": "閉じる",
+        "PrevMonth": "前月",
+        "NextMonth": "翌月",
+        "AddEvent": "＋ 予定を追加",
+        "EventNeedsGM": "予定を変更するには、カレンダーを操作できるGMが接続している必要があります。",
+        "EventQueryPermission": "Foundryのユーザークエリ権限が必要です。",
+        "EventRequestFailed": "GMから応答がありません。カレンダーに変更が反映されているか確認してから、もう一度お試しください。",
+        "EventRequestDenied": "予定を変更できませんでした。自分で作成した公開予定かどうか確認してください。",
+        "EditEvent": "編集",
+        "DeleteEvent": "削除",
+        "ConfirmDelete": "この予定を削除しますか？",
+        "EmptyAgenda": "登録された予定はありません。",
+        "EmptyTicket": "予定なし",
+        "AllDay": "終日",
+        "EventTitle": "タイトル",
+        "EventTime": "時刻（空欄の場合は終日）",
+        "EventNote": "メモ",
+        "Visibility": "公開範囲",
+        "GmOnly": "GM専用",
+        "Public": "公開",
+        "ClearWeather": "晴れ",
+        "MinusHour": "1時間前",
+        "Minus30": "30分前",
+        "Minus15": "15分前",
+        "Plus15": "15分後",
+        "Plus30": "30分後",
+        "PlusHour": "1時間後",
+        "dawn": "明け方",
+        "sunset": "日暮れ",
+        "evening": "夜",
+        "PhaseSettings": "時間帯の区切りを設定",
+        "PhaseSettingsHint": "明け方から深夜までの開始時刻を早い順に入力してください。深夜は翌日の明け方まで続きます。",
+        "PhaseDefaults": "標準の時刻を読み込む",
+        "PhaseOrderError": "明け方から深夜までの開始時刻を早い順に入力してください。同じ時刻は複数回使えません。"
+      },
+      "Common": {
+        "Save": "保存",
+        "Cancel": "キャンセル"
+      }
+    }
+  }
+}

@@ -2,14 +2,14 @@
   "id": "lichsoma-daily-calendar",
   "title": "LichSOMA's Daily Calendar",
   "description": "A module for tracking morning/afternoon/late-night periods, with optional date management. Compatible with FVTT 13 and 14.",
-  "version": "1.1.3",
+  "version": "1.2.0",
   "compatibility": {
     "minimum": "13",
     "verified": "14"
   },
   "authors": [
     {
-      "name": "LichSoma"
+      "name": "LichSOMA"
     }
   ],
   "esmodules": [
@@ -17,7 +17,8 @@
   ],
   "styles": [
     "styles/lichsoma-daily-calendar.css",
-    "styles/lichsoma-daily-calendar-theme.css"
+    "styles/lichsoma-daily-calendar-theme.css",
+    "styles/lichsoma-daily-calendar-ticket.css"
   ],
   "languages": [
     {
@@ -29,6 +30,11 @@
       "lang": "en",
       "name": "English",
       "path": "lang/en.json"
+    },
+    {
+      "lang": "ja",
+      "name": "日本語",
+      "path": "lang/ja.json"
     }
   ],
   "relationships": {
@@ -45,7 +51,7 @@
   },
   "url": "https://github.com/LichSOMA/lichsoma-daily-calendar",
   "manifest": "https://github.com/LichSOMA/lichsoma-daily-calendar/releases/latest/download/module.json",
-  "download": "https://github.com/LichSOMA/lichsoma-daily-calendar/releases/download/1.1.3/lichsoma-daily-calendar.zip",
-  "license": "https://github.com/LichSOMA/lichsoma-daily-calendar/blob/main/LICENSE.md",
-  "readme": "https://github.com/LichSOMA/lichsoma-daily-calendar/blob/main/README.md"
+  "download": "https://github.com/LichSOMA/lichsoma-daily-calendar/releases/download/1.2.0/lichsoma-daily-calendar.zip",
+  "license": "LICENSE.md",
+  "readme": "README.md"
 }

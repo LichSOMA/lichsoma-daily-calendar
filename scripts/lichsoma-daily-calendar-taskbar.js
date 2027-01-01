@@ -79,9 +79,11 @@ export function createCalendarTaskbarAdapter({onClick, isActive, title}) {
     Hooks.on('lichsoma-taskbar.ready', sync);
     Hooks.on('updateUser', user => { if (user?.id === game.user.id) sync(); });
     sync();
+    if (getApi()?.supports?.('readyHook')) return;
     // Only taskbar creation/removal or replacement of its right region matters.
     // API-owned button renders and unrelated chat mutations do not trigger sync.
     observer = new MutationObserver(records => {
+      if (records.every(r => r.target.closest?.('#fps, #latency'))) return;
       const touchesTaskbar = node => node.nodeType === 1 &&
         (node.matches('#lichsoma-taskbar, #lichsoma-taskbar .taskbar-right') || !!node.querySelector('#lichsoma-taskbar'));
       const changedRoot = records.some(record => [...record.addedNodes, ...record.removedNodes].some(touchesTaskbar));

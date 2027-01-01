@@ -1,135 +1,154 @@
+@import url("../lichsoma-theme-tokens.css");
+@import url("../fonts/astral/astral.css");
+@font-face {
+  font-family: "LDC Pretendard";
+  src: url("../fonts/PretendardVariable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 45 930;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "LDC LevelUp";
+  src: url("../fonts/LevelUp-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "LDC Zen Kaku Gothic New";
+  src: url("../fonts/ZenKakuGothicNew-Black.ttf") format("truetype");
+  font-weight: 900;
+  font-display: swap;
+  unicode-range: U+3000-30FF, U+31F0-31FF, U+3400-9FFF, U+F900-FAFF, U+FF00-FFEF;
+}
+
+@font-face {
+  font-family: "LDC Reggae One";
+  src: url("../fonts/ReggaeOne-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0020-007E, U+3000-30FF, U+31F0-31FF, U+3400-9FFF, U+F900-FAFF, U+FF00-FFEF;
+}
+
+@font-face {
+  font-family: "LDC Mona12";
+  src: url("../fonts/Mona12.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+body {
+  --ldc-fantasy-font: var(--ls-font-fantasy, LSAstral), var(--ls-astral-han, LSAstralKR), LDCCJK, "LDC Pretendard", sans-serif;
+  --ldc-font-fallback: LDCCJK, "LDC Pretendard", system-ui, "Malgun Gothic", sans-serif;
+  --ldc-text-font: "LDC Zen Kaku Gothic New", "LDC LevelUp", var(--ldc-font-fallback);
+  --ldc-display-font: var(--ldc-text-font);
+}
+
+body:is([data-ldc-theme="terminal-green"], [data-ldc-theme="terminal-red"]) {
+  --ldc-text-font: "LDC Mona12", LSSHan, var(--ldc-font-fallback);
+}
+
+body[data-ldc-palette="neon"] { --ldc-display-font: var(--ls-font-neon, LSNeon), var(--ldc-text-font); }
+body[data-ldc-theme="orbital"] {
+  --ldc-text-font: "LDC Pretendard", var(--ldc-font-fallback);
+  --ldc-display-font: var(--ls-font-orbital, LSConsole), var(--ldc-text-font);
+}
+
 /* Palette is local to Daily Calendar. Never change the canvas/time overlays,
  * the taskbar, or another module's theme. Inheritance takes priority over core. */
 :is(#lichsoma-daily-calendar-container, #ldc-panel, #lichsoma-daily-calendar-webfont-css-editor) {
-  --ldc-widget-bg: rgba(11, 10, 19, 0.75);
-  --ldc-panel-bg: #0b0a13;
-  --ldc-panel-border: rgba(255, 255, 255, 0.18);
-  --ldc-text: rgba(255, 255, 255, 0.85);
-  --ldc-input-value: var(--ldc-text);
-  --ldc-placeholder: #9b939f;
-  --ldc-muted: rgba(255, 255, 255, 0.6);
-  --ldc-border: rgba(255, 255, 255, 0.2);
-  --ldc-divider: rgba(255, 255, 255, 0.1);
-  --ldc-button-bg: rgba(255, 255, 255, 0.05);
-  --ldc-hover-bg: rgba(255, 255, 255, 0.1);
-  --ldc-hover-border: rgba(255, 255, 255, 0.3);
-  --ldc-accent: #ffbb00;
-  --ldc-morning-bg: rgba(255, 223, 0, 0.3);
-  --ldc-morning-border: rgba(255, 223, 0, 0.5);
-  --ldc-afternoon-bg: rgba(255, 140, 0, 0.3);
-  --ldc-afternoon-border: rgba(255, 140, 0, 0.5);
-  --ldc-latenight-bg: rgba(100, 100, 255, 0.3);
-  --ldc-latenight-border: rgba(100, 100, 255, 0.5);
+  --ldc-panel-bg: var(--ls-p-dark-panel, #1b1a23);
+  --ldc-panel-border: #524a57;
+  --ldc-text: var(--ls-p-dark-ink, #e8e5df);
+  --ldc-input-value: var(--ls-p-dark-ink, #e8e5df);
+  --ldc-placeholder: var(--ls-p-dark-muted, #b4acaa);
+  --ldc-muted: var(--ls-p-dark-muted, #b4acaa);
+  --ldc-border: #524a57;
+  --ldc-divider: #524a57a6;
+  --ldc-button-bg: #25232e;
+  --ldc-hover-bg: #40393c;
+  --ldc-hover-border: var(--ls-p-dark-accent, #d7b78b);
+  --ldc-accent: var(--ls-p-dark-accent, #d7b78b);
 }
 
 /* The mirrored core UI class also reaches the body-mounted date controls.
  * The editor follows its own core application theme when one is present. */
 body[data-ldc-theme-source="core"][data-ldc-theme="simple"][data-ldc-ui-theme="light"] :is(#lichsoma-daily-calendar-container, #ldc-panel, #lichsoma-daily-calendar-webfont-css-editor:not(:where(.theme-dark))),
 body[data-ldc-theme-source="core"][data-ldc-theme="simple"] #lichsoma-daily-calendar-webfont-css-editor.theme-light {
-  --ldc-widget-bg: rgba(239, 237, 230, 0.85);
-  --ldc-panel-bg: #efede6;
-  --ldc-panel-border: rgba(97, 89, 81, 0.35);
-  --ldc-text: #302b25;
-  --ldc-input-value: #171b24;
-  --ldc-placeholder: #55566c;
-  --ldc-muted: #615951;
-  --ldc-border: #a69d92;
-  --ldc-divider: rgba(97, 89, 81, 0.25);
-  --ldc-button-bg: rgba(97, 89, 81, 0.06);
-  --ldc-hover-bg: rgba(97, 89, 81, 0.14);
-  --ldc-hover-border: #615951;
-  --ldc-accent: #805515;
-}
-
-/* Both light palettes share semantic time-of-day colors. */
-body[data-ldc-theme="simple"][data-ldc-ui-theme="light"] :is(#lichsoma-daily-calendar-container, #ldc-panel, #lichsoma-daily-calendar-webfont-css-editor:not(:where(.theme-dark))),
-body[data-ldc-theme-source="core"][data-ldc-theme="simple"] #lichsoma-daily-calendar-webfont-css-editor.theme-light,
-body[data-ldc-theme-source="speaker"][data-ldc-ui-theme="light"] #lichsoma-daily-calendar-webfont-css-editor {
-  --ldc-morning-bg: rgba(218, 171, 0, 0.2);
-  --ldc-morning-border: #947600;
-  --ldc-afternoon-bg: rgba(224, 120, 0, 0.18);
-  --ldc-afternoon-border: #a65b00;
-  --ldc-latenight-bg: rgba(88, 88, 174, 0.18);
-  --ldc-latenight-border: #6262a5;
+  --ldc-panel-bg: var(--ls-p-light-panel, #f8f9fc);
+  --ldc-panel-border: var(--ls-p-light-line, #9bafc4);
+  --ldc-text: var(--ls-p-light-ink, #222b39);
+  --ldc-input-value: var(--ls-p-light-ink, #222b39);
+  --ldc-placeholder: var(--ls-p-light-muted, #4f6072);
+  --ldc-muted: var(--ls-p-light-muted, #4f6072);
+  --ldc-border: var(--ls-p-light-line, #9bafc4);
+  --ldc-divider: #9bafc4a6;
+  --ldc-button-bg: #e8edf4;
+  --ldc-hover-bg: #ccd6e2;
+  --ldc-hover-border: var(--ls-p-light-accent, #2d537c);
+  --ldc-accent: var(--ls-p-light-accent, #2d537c);
 }
 
 /* Inherited Simple Light uses the Selector's neutral gray palette, even when
  * core application windows use dark mode. Dark inheritance keeps base tokens. */
 body[data-ldc-theme-source="speaker"][data-ldc-theme="simple"][data-ldc-ui-theme="dark"] :is(#lichsoma-daily-calendar-container, #ldc-panel, #lichsoma-daily-calendar-webfont-css-editor) {
-  --ldc-text: #e8e5df;
-  --ldc-muted: #aba398;
-  --ldc-border: #45424c;
-  --ldc-panel-border: #45424c;
-  --ldc-hover-bg: #403946;
-  --ldc-hover-border: #b59b76;
-  --ldc-accent: #b59b76;
+  --ldc-text: var(--ls-p-dark-ink, #e8e5df);
+  --ldc-muted: var(--ls-p-dark-muted, #b4acaa);
+  --ldc-border: #524a57;
+  --ldc-panel-border: #524a57;
+  --ldc-hover-bg: #40393c;
+  --ldc-hover-border: var(--ls-p-dark-accent, #d7b78b);
+  --ldc-accent: var(--ls-p-dark-accent, #d7b78b);
 }
 body[data-ldc-theme-source="speaker"][data-ldc-ui-theme="light"] :is(#lichsoma-daily-calendar-container, #ldc-panel, #lichsoma-daily-calendar-webfont-css-editor) {
-  --ldc-widget-bg: rgba(217, 220, 225, 0.85);
-  --ldc-panel-bg: var(--speaker-light-bg, #cdd1d6);
-  --ldc-panel-border: rgba(98, 107, 120, 0.35);
-  --ldc-text: var(--speaker-light-text, #262a32);
-  --ldc-input-value: #171b24;
-  --ldc-placeholder: #55566c;
-  --ldc-muted: var(--speaker-light-muted, #626b78);
-  --ldc-border: var(--speaker-light-border, #929ba8);
-  --ldc-divider: rgba(98, 107, 120, 0.25);
-  --ldc-button-bg: rgba(98, 107, 120, 0.06);
-  --ldc-hover-bg: var(--speaker-light-hover, #c3c9d2);
-  --ldc-hover-border: #626b78;
+  --ldc-panel-bg: var(--ls-p-light-panel, #f8f9fc);
+  --ldc-panel-border: var(--ls-p-light-line, #9bafc4);
+  --ldc-text: var(--ls-p-light-ink, #222b39);
+  --ldc-input-value: var(--ls-p-light-ink, #222b39);
+  --ldc-placeholder: var(--ls-p-light-muted, #4f6072);
+  --ldc-muted: var(--ls-p-light-muted, #4f6072);
+  --ldc-border: var(--ls-p-light-line, #9bafc4);
+  --ldc-divider: #9bafc4a6;
+  --ldc-button-bg: #e8edf4;
+  --ldc-hover-bg: #ccd6e2;
+  --ldc-hover-border: var(--ls-p-light-accent, #2d537c);
   /* A deeper blue keeps selected controls legible on their tinted light fill. */
-  --ldc-accent: #285a91;
+  --ldc-accent: var(--ls-p-light-accent, #2d537c);
 }
 
-body:is([data-ldc-theme="retro-terminal"], [data-ldc-theme="terminal-red"]) :is(#lichsoma-daily-calendar-container, #ldc-panel, #lichsoma-daily-calendar-webfont-css-editor) {
+body:is([data-ldc-theme="terminal-green"], [data-ldc-theme="terminal-red"]) :is(#lichsoma-daily-calendar-container, #ldc-panel, #lichsoma-daily-calendar-webfont-css-editor) {
   /* Share Speaker Selector's palette when available; the same fallbacks keep
-   * this theme independent. The widget retains its idle/hover opacity. */
-  --ldc-panel-bg: var(--speaker-terminal-window-bg, rgba(5, 9, 8, 0.9));
-  --ldc-panel-border: var(--speaker-terminal-border, rgb(var(--speaker-terminal-rgb, 143 255 199) / 0.3));
-  --ldc-text: var(--speaker-terminal-fg, #8fffc7);
-  --ldc-input-value: var(--ldc-text);
-  --ldc-placeholder: #5b9f83;
-  --ldc-muted: var(--speaker-terminal-muted, #6cb99a);
-  --ldc-border: var(--speaker-terminal-border, rgb(var(--speaker-terminal-rgb, 143 255 199) / 0.3));
-  --ldc-divider: rgb(var(--speaker-terminal-rgb, 143 255 199) / 0.2);
-  --ldc-button-bg: var(--speaker-terminal-control-bg, rgba(5, 9, 8, 0.75));
-  --ldc-hover-bg: var(--speaker-terminal-control-hover, #244b3a);
-  --ldc-hover-border: var(--speaker-terminal-fg, #8fffc7);
-  --ldc-accent: var(--speaker-terminal-highlight, #baffdd);
-  --ldc-morning-bg: var(--speaker-terminal-control-active, #17382b);
-  --ldc-morning-border: var(--ldc-text);
-  --ldc-afternoon-bg: var(--speaker-terminal-control-active, #17382b);
-  --ldc-afternoon-border: var(--ldc-text);
-  --ldc-latenight-bg: var(--speaker-terminal-control-active, #17382b);
-  --ldc-latenight-border: var(--ldc-text);
-  --ldc-theme-font: var(--speaker-terminal-font, ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace);
+   * this theme independent. */
+  --ldc-panel-bg: var(--ls-p-green-panel, #0c1b14);
+  --ldc-panel-border: var(--ls-p-green-line, #386c50);
+  --ldc-text: var(--ls-p-green-ink, #8fffc7);
+  --ldc-input-value: var(--ls-p-green-ink, #8fffc7);
+  --ldc-placeholder: var(--ls-p-green-muted, #7cc6a4);
+  --ldc-muted: var(--ls-p-green-muted, #7cc6a4);
+  --ldc-border: var(--ls-p-green-line, #386c50);
+  --ldc-divider: #386c50a6;
+  --ldc-button-bg: #132c20;
+  --ldc-hover-bg: #2c4c3c;
+  --ldc-hover-border: var(--ls-p-green-accent, #baffdd);
+  --ldc-accent: var(--ls-p-green-accent, #baffdd);
+  --ldc-theme-font: var(--ldc-text-font);
 }
 
-/* The calendar accompanies the current (selected) scene. Use its active
- * palette at rest, with the existing 40% opacity, rather than an idle button's
- * translucent black surface. Hover keeps the previously matched hover palette. */
-body:is([data-ldc-theme="retro-terminal"], [data-ldc-theme="terminal-red"]) #lichsoma-daily-calendar-container {
-  --ldc-widget-bg: var(--speaker-terminal-control-active, #17382b);
+/* Terminal ticket foreground and edge colors. */
+body:is([data-ldc-theme="terminal-green"], [data-ldc-theme="terminal-red"]) #lichsoma-daily-calendar-container {
   --ldc-text: var(--ldc-accent);
   --ldc-border: var(--speaker-terminal-fg, #8fffc7);
 }
 
-/* Match the terminal controls' hover surface, outline and highlighted text,
- * while the base stylesheet restores full opacity only during hover. */
-body:is([data-ldc-theme="retro-terminal"], [data-ldc-theme="terminal-red"]) #lichsoma-daily-calendar-container .lichsoma-calendar-panel:hover {
-  background: var(--ldc-hover-bg);
-  border-color: var(--ldc-hover-border);
-  --ldc-text: var(--ldc-accent);
-}
-
-body:is([data-ldc-theme="retro-terminal"], [data-ldc-theme="terminal-red"]) #ldc-panel .ldc-time-btn:is(.active, :hover, :focus-visible) {
+body:is([data-ldc-theme="terminal-green"], [data-ldc-theme="terminal-red"]) #ldc-panel .ldc-time-btn:is(.active, :hover, :focus-visible) {
   color: var(--ldc-accent);
 }
 
 /* One non-interactive layer per surface, including when the Selector also
  * themes the editor. Small date/control panels use gentler edge shading. */
-body:is([data-ldc-theme="retro-terminal"], [data-ldc-theme="terminal-red"]) :is(
-  #lichsoma-daily-calendar-container .lichsoma-calendar-panel,
+body:is([data-ldc-theme="terminal-green"], [data-ldc-theme="terminal-red"]) :is(
   #ldc-panel, #lichsoma-daily-calendar-webfont-css-editor) {
   isolation: isolate;
 
@@ -146,22 +165,16 @@ body:is([data-ldc-theme="retro-terminal"], [data-ldc-theme="terminal-red"]) :is(
     box-shadow: inset 0 0 var(--ldc-crt-edge-size, 70px) var(--ldc-crt-edge-color, rgba(0, 0, 0, 0.74));
   }
 }
-body:is([data-ldc-theme="retro-terminal"], [data-ldc-theme="terminal-red"]) #lichsoma-daily-calendar-container .lichsoma-calendar-panel {
-  --ldc-crt-edge-size: 18px;
-  --ldc-crt-edge-color: rgba(0, 0, 0, 0.2);
-}
-body:is([data-ldc-theme="retro-terminal"], [data-ldc-theme="terminal-red"]) #ldc-panel {
+body:is([data-ldc-theme="terminal-green"], [data-ldc-theme="terminal-red"]) #ldc-panel {
   --ldc-crt-edge-size: 32px;
   --ldc-crt-edge-color: rgba(0, 0, 0, 0.24);
 }
 
 #ldc-panel {
   color: var(--ldc-text);
-  font-family: var(--ldc-theme-font, var(--font-primary, sans-serif));
 }
 
-body:is([data-ldc-theme="retro-terminal"], [data-ldc-theme="terminal-red"]) #lichsoma-daily-calendar-container .lichsoma-calendar-date,
-body:is([data-ldc-theme="retro-terminal"], [data-ldc-theme="terminal-red"]) #lichsoma-daily-calendar-webfont-css-editor .window-title {
+body:is([data-ldc-theme="terminal-green"], [data-ldc-theme="terminal-red"]) #lichsoma-daily-calendar-webfont-css-editor .window-title {
   text-shadow: 0 0 5px rgb(var(--speaker-terminal-rgb, 143 255 199) / 0.3);
 }
 
@@ -207,30 +220,42 @@ body[data-ldc-theme] #lichsoma-daily-calendar-webfont-css-editor :is(input, text
 /* Standalone red tokens also keep inherited calendars visually identical. */
 body[data-ldc-theme="terminal-red"] :is(#lichsoma-daily-calendar-container, #ldc-panel, #lichsoma-daily-calendar-webfont-css-editor) {
     --speaker-terminal-rgb: 255 155 155;
-    --speaker-terminal-bg-rgb: 11 5 5;
-    --speaker-terminal-header-rgb: 22 8 8;
-    --speaker-terminal-panel-rgb: 7 2 2;
-    --speaker-terminal-line: #643737;
-    --speaker-terminal-deep: #291313;
-    --speaker-terminal-strong: #dc8585;
-    --speaker-terminal-surface: #210e0e;
-    --speaker-terminal-fg: #ff9b9b;
-    --speaker-terminal-muted: #c57878;
-    --speaker-terminal-bg: #0b0505;
-    --speaker-terminal-panel: #070202;
-    --speaker-terminal-border: rgba(255, 155, 155, 0.3);
-    --speaker-terminal-control-active: #3b1919;
-    --speaker-terminal-control-hover: #512525;
-    --speaker-terminal-font: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    --speaker-terminal-bg-rgb: 37 16 19;
+    --speaker-terminal-header-rgb: 30 12 15;
+    --speaker-terminal-panel-rgb: 30 12 15;
+    --speaker-terminal-line: var(--ls-p-red-line, #763b40);
+    --speaker-terminal-deep: #311419;
+    --speaker-terminal-strong: var(--ls-p-red-muted, #e38f93);
+    --speaker-terminal-surface: #1e0c0f;
+    --speaker-terminal-fg: var(--ls-p-red-ink, #ff9b9b);
+    --speaker-terminal-muted: var(--ls-p-red-muted, #e38f93);
+    --speaker-terminal-bg: var(--ls-p-red-surface, #251013);
+    --speaker-terminal-panel: #1e0c0f;
+    --speaker-terminal-border: var(--ls-p-red-line, #763b40);
+    --speaker-terminal-control-active: #582025;
+    --speaker-terminal-control-hover: #503034;
+    --speaker-terminal-font: "LDC Mona12", LSSHan, monospace;
     --export-bg-color: var(--speaker-terminal-bg);
     --export-text-color: var(--speaker-terminal-fg);
     --export-border-color: var(--speaker-terminal-border);
     --export-secondary-text-color: var(--speaker-terminal-muted);
-    --speaker-terminal-highlight: #ffd0d0;
-    --speaker-terminal-control-bg: rgba(11, 5, 5, 0.75);
+    --speaker-terminal-highlight: var(--ls-p-red-accent, #ffd0d0);
+    --speaker-terminal-control-bg: #311419;
     --speaker-terminal-scrollbar: rgba(255, 155, 155, 0.5);
-    --speaker-terminal-window-bg: rgba(11, 5, 5, 0.9);
+    --speaker-terminal-window-bg: #251013f2;
     --speaker-terminal-selection-bg: rgba(255, 155, 155, 0.08);
+  --ldc-text: var(--ls-p-red-ink, #ff9b9b);
+  --ldc-placeholder: var(--ls-p-red-muted, #e38f93);
+  --ldc-muted: var(--ls-p-red-muted, #e38f93);
+  --ldc-accent: var(--ls-p-red-accent, #ffd0d0);
+  --ldc-border: var(--ls-p-red-line, #763b40);
+  --ldc-panel-bg: var(--ls-p-red-panel, #1f0d10);
+  --ldc-panel-border: var(--ls-p-red-line, #763b40);
+  --ldc-input-value: var(--ls-p-red-ink, #ff9b9b);
+  --ldc-divider: #763b40a6;
+  --ldc-button-bg: #311419;
+  --ldc-hover-bg: #503034;
+  --ldc-hover-border: var(--ls-p-red-accent, #ffd0d0);
 }
 
 /* Preserve native transparent utility controls. */
@@ -249,4 +274,345 @@ body[data-ldc-theme] #lichsoma-daily-calendar-webfont-css-editor.lichsoma-daily-
 body[data-ldc-theme] #lichsoma-daily-calendar-webfont-css-editor.lichsoma-daily-calendar-css-editor .window-header button.header-control:not(:disabled):focus-visible {
   outline: 1px solid var(--ldc-accent);
   outline-offset: 2px;
+}
+
+body[data-ldc-theme="orbital"] :is(#lichsoma-daily-calendar-container, #ldc-panel, #lichsoma-daily-calendar-webfont-css-editor) {
+  --ldc-panel-bg: var(--ls-p-orbital-panel, #102034);
+  --ldc-panel-border: var(--ls-p-orbital-line, #416584);
+  --ldc-text: var(--ls-p-orbital-ink, #e4f5ff);
+  --ldc-placeholder: var(--ls-p-orbital-muted, #adcbe0);
+  --ldc-muted: var(--ls-p-orbital-muted, #adcbe0);
+  --ldc-border: var(--ls-p-orbital-line, #416584);
+  --ldc-divider: #416584a6;
+  --ldc-button-bg: #182e48;
+  --ldc-hover-bg: #2d4c63;
+  --ldc-hover-border: var(--ls-p-orbital-accent, #a2f3ff);
+  --ldc-accent: var(--ls-p-orbital-accent, #a2f3ff);
+  color-scheme: dark;
+}
+
+/* Gothic Horror and Wizard’s Grimoire */
+body[data-ldc-theme="gothic-horror"] :is(#lichsoma-daily-calendar-container, #ldc-panel, #lichsoma-daily-calendar-webfont-css-editor) {
+  --ldc-text: var(--ls-p-gothic-ink, #e4e3e3);
+  --ldc-placeholder: var(--ls-p-gothic-muted, #b1afb9);
+  --ldc-muted: var(--ls-p-gothic-muted, #b1afb9);
+  --ldc-border: var(--ls-p-gothic-line, #565662);
+  --ldc-accent: var(--ls-p-gothic-accent, #c5c7d2);
+  --ldc-panel-bg: var(--ls-p-gothic-panel, #1b1c23);
+  --ldc-panel-border: var(--ls-p-gothic-line, #565662);
+  --ldc-input-value: var(--ls-p-gothic-ink, #e4e3e3);
+  --ldc-divider: #565662a6;
+  --ldc-button-bg: #292731;
+  --ldc-hover-bg: #492534;
+  --ldc-hover-border: var(--ls-p-gothic-accent, #c5c7d2);
+}
+body[data-ldc-theme="fantasy"] :is(#lichsoma-daily-calendar-container, #ldc-panel, #lichsoma-daily-calendar-webfont-css-editor) {
+  --ldc-text: var(--ls-p-fantasy-ink, #ece8f7);
+  --ldc-placeholder: var(--ls-p-fantasy-muted, #c1b9d3);
+  --ldc-muted: var(--ls-p-fantasy-muted, #c1b9d3);
+  --ldc-border: var(--ls-p-fantasy-line, #686487);
+  --ldc-accent: var(--ls-p-fantasy-accent, #84ecdd);
+  --ldc-panel-bg: var(--ls-p-fantasy-panel, #1e1a32);
+  --ldc-panel-border: var(--ls-p-fantasy-line, #686487);
+  --ldc-input-value: var(--ls-p-fantasy-ink, #ece8f7);
+  --ldc-divider: #686487a6;
+  --ldc-button-bg: #302d45;
+  --ldc-hover-bg: #3d4a5c;
+  --ldc-hover-border: var(--ls-p-fantasy-accent, #84ecdd);
+}
+
+/* Role-specific faces. Script ranges keep kana and numerals out of the Han fallback. */
+@font-face {
+  font-family: LDCHangulH;
+  src: url("../fonts/eastseadokdo.ttf");
+  font-display: swap;
+  unicode-range: U+1100-11FF,U+3130-318F,U+AC00-D7A3;
+}
+@font-face {
+  font-family: LDCHangulF;
+  src: url("../fonts/yeonsung.ttf");
+  font-display: swap;
+  unicode-range: U+1100-11FF,U+3130-318F,U+AC00-D7A3;
+}
+@font-face {
+  font-family: LDCLatinH;
+  src: url("../fonts/imfellenglish.ttf");
+  font-display: swap;
+  unicode-range: U+0041-005A,U+0061-007A,U+00C0-024F;
+}
+@font-face {
+  font-family: LDCLatinF;
+  src: url("../fonts/fondamento.ttf");
+  font-display: swap;
+  unicode-range: U+0041-005A,U+0061-007A,U+00C0-024F;
+}
+@font-face {
+  font-family: LDCNumberH;
+  src: url("../fonts/spectral.ttf");
+  font-display: swap;
+  unicode-range: U+0030-0039;
+}
+@font-face {
+  font-family: LDCKanaH;
+  src: url("../fonts/yujisyuku.ttf");
+  font-display: swap;
+  unicode-range: U+3040-30FF,U+31F0-31FF,U+FF61-FF9F;
+  size-adjust: 106%;
+}
+@font-face {
+  font-family: LDCKanaF;
+  src: url("../fonts/kleeone.ttf");
+  font-display: swap;
+  unicode-range: U+3040-30FF,U+31F0-31FF,U+FF61-FF9F;
+  size-adjust: 105%;
+}
+@font-face {
+  font-family: LDCCJK;
+  src: url("../fonts/NotoSerifCJKjp-Regular.woff2");
+  font-display: swap;
+  unicode-range: U+3000-30FF,U+31F0-31FF,U+3400-9FFF,U+F900-FAFF,U+FF61-FF9F,U+20000-323AF;
+}
+body[data-ldc-theme="gothic-horror"] {
+  --ldc-text-font: LDCNumberH, LDCCJK, "LDC Pretendard", sans-serif;
+  --ldc-display-font: var(--ls-font-gothic, LichRoh), LichBoku, LichBakudai, var(--ldc-text-font);
+}
+body[data-ldc-theme="fantasy"] {
+  --ldc-text-font: LDCCJK, "LDC Pretendard", sans-serif;
+  --ldc-display-font: var(--ldc-fantasy-font);
+}
+
+/* Shared title faces. Each package also works on its own. */
+@font-face {
+  font-family: LichBakudai;
+  src: url("../fonts/titles/bakudai.ttf") format("truetype");
+  font-display: swap;
+  unicode-range: U+3400-9FFF, U+F900-FAFF, U+20000-323AF;
+}
+@font-face {
+  font-family: LichRoh;
+  src: url("../fonts/titles/roh.ttf") format("truetype");
+  font-display: swap;
+  unicode-range: U+0020-024F, U+1100-11FF, U+3130-318F, U+AC00-D7A3;
+}
+@font-face {
+  font-family: LichBoku;
+  src: url("../fonts/titles/yujiboku.ttf") format("truetype");
+  font-display: swap;
+  unicode-range: U+3000-30FF, U+31F0-31FF, U+FF61-FF9F;
+}
+
+body:is([data-ldc-theme="gothic-horror"], [data-ldc-theme="fantasy"]) {
+  & #lichsoma-daily-calendar-container .ldc-ticket-title {
+    font-family: var(--ticket-display-font);
+    font-synthesis: none;
+  }
+  & .ldc-agenda-dialog .ldc-month-grid {
+    font-family: var(--ldc-display-font);
+    font-synthesis: none;
+  }
+}
+
+/* Button palette v3 — scoped to this package, including offline SVG brush fills. */
+body[data-ldc-theme="simple"][data-ldc-ui-theme="dark"] :is(#lichsoma-daily-calendar-container,#ldc-panel,#ldc-phase-settings,.ldc-context-menu,.ldc-agenda-dialog,#lichsoma-daily-calendar-webfont-css-editor) {
+  --lsb-idle: #25232e;
+  --lsb-over: #40393c;
+  --lsb-chosen: #483b36;
+  --lsb-ink: var(--ls-p-dark-ink, #e8e5df);
+  --lsb-halo: var(--ls-p-dark-accent, #d7b78b);
+  --lsb-line: #524a57;
+  --lsb-off: #1a1922;
+  --lsb-dim: var(--ls-p-dark-muted, #b4acaa);
+  --lsb-faint: #524a57;
+}
+body[data-ldc-theme="simple"][data-ldc-ui-theme="light"] :is(#lichsoma-daily-calendar-container,#ldc-panel,#ldc-phase-settings,.ldc-context-menu,.ldc-agenda-dialog,#lichsoma-daily-calendar-webfont-css-editor) {
+  --lsb-idle: #e8edf4;
+  --lsb-over: #ccd6e2;
+  --lsb-chosen: #cedfef;
+  --lsb-ink: var(--ls-p-light-ink, #222b39);
+  --lsb-halo: var(--ls-p-light-accent, #2d537c);
+  --lsb-line: var(--ls-p-light-line, #9bafc4);
+  --lsb-off: #f9fafd;
+  --lsb-dim: var(--ls-p-light-muted, #4f6072);
+  --lsb-faint: var(--ls-p-light-line, #9bafc4);
+}
+body[data-ldc-theme="terminal-green"] :is(#lichsoma-daily-calendar-container,#ldc-panel,#ldc-phase-settings,.ldc-context-menu,.ldc-agenda-dialog,#lichsoma-daily-calendar-webfont-css-editor) {
+  --lsb-idle: #132c20;
+  --lsb-over: #2c4c3c;
+  --lsb-chosen: #1a4932;
+  --lsb-ink: var(--ls-p-green-ink, #8fffc7);
+  --lsb-halo: var(--ls-p-green-accent, #baffdd);
+  --lsb-line: var(--ls-p-green-line, #386c50);
+  --lsb-off: #0b1913;
+  --lsb-dim: var(--ls-p-green-muted, #7cc6a4);
+  --lsb-faint: var(--ls-p-green-line, #386c50);
+}
+body[data-ldc-theme="terminal-red"] :is(#lichsoma-daily-calendar-container,#ldc-panel,#ldc-phase-settings,.ldc-context-menu,.ldc-agenda-dialog,#lichsoma-daily-calendar-webfont-css-editor) {
+  --lsb-idle: #311419;
+  --lsb-over: #503034;
+  --lsb-chosen: #582025;
+  --lsb-ink: var(--ls-p-red-ink, #ff9b9b);
+  --lsb-halo: var(--ls-p-red-accent, #ffd0d0);
+  --lsb-line: var(--ls-p-red-line, #763b40);
+  --lsb-off: #1e0c0f;
+  --lsb-dim: var(--ls-p-red-muted, #e38f93);
+  --lsb-faint: var(--ls-p-red-line, #763b40);
+}
+body[data-ldc-theme="orbital"] :is(#lichsoma-daily-calendar-container,#ldc-panel,#ldc-phase-settings,.ldc-context-menu,.ldc-agenda-dialog,#lichsoma-daily-calendar-webfont-css-editor) {
+  --lsb-idle: #182e48;
+  --lsb-over: #2d4c63;
+  --lsb-chosen: #204663;
+  --lsb-ink: var(--ls-p-orbital-ink, #e4f5ff);
+  --lsb-halo: var(--ls-p-orbital-accent, #a2f3ff);
+  --lsb-line: var(--ls-p-orbital-line, #416584);
+  --lsb-off: #101f32;
+  --lsb-dim: var(--ls-p-orbital-muted, #adcbe0);
+  --lsb-faint: var(--ls-p-orbital-line, #416584);
+}
+body[data-ldc-theme="gothic-horror"] :is(#lichsoma-daily-calendar-container,#ldc-panel,#ldc-phase-settings,.ldc-context-menu,.ldc-agenda-dialog,#lichsoma-daily-calendar-webfont-css-editor) {
+  --lsb-idle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='48' viewBox='0 0 256 48' preserveAspectRatio='none'%3E%3Cg fill='none'%3E%3Cpath d='M19.8 14 Q126 15 229.6 12' stroke='%23501528' stroke-opacity='.5' stroke-width='3'/%3E%3Cpath d='M7.6 19 Q126 21 241.6 17' stroke='%23501528' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M22.3 10 Q126 10 246.2 12' stroke='%23501528' stroke-opacity='.4' stroke-width='2'/%3E%3Cpath d='M22.1 15 Q126 16 247.2 14' stroke='%23501528' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M5.1 15 Q126 15 239.2 17' stroke='%23501528' stroke-opacity='.8' stroke-width='3'/%3E%3Cpath d='M4.5 30 Q126 31 237.8 30' stroke='%23501528' stroke-opacity='.8' stroke-width='1'/%3E%3Cpath d='M20.0 12 Q126 9 246.4 12' stroke='%23501528' stroke-opacity='.8' stroke-width='3'/%3E%3Cpath d='M17.6 8 Q126 6 229.0 6' stroke='%23501528' stroke-opacity='.6' stroke-width='1'/%3E%3Cpath d='M13.5 41 Q126 39 239.2 42' stroke='%23501528' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M20.1 15 Q126 16 243.2 16' stroke='%23501528' stroke-opacity='.8' stroke-width='3'/%3E%3Cpath d='M29.3 36 Q126 37 229.2 35' stroke='%23501528' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M15.2 4 Q126 5 224.6 4' stroke='%23501528' stroke-opacity='.6' stroke-width='1'/%3E%3Cpath d='M24.5 41 Q126 42 232.2 40' stroke='%23501528' stroke-opacity='.7' stroke-width='4'/%3E%3Cpath d='M27.4 13 Q126 10 231.0 12' stroke='%23501528' stroke-opacity='.6' stroke-width='3'/%3E%3Cpath d='M22.5 41 Q126 39 243.2 40' stroke='%23501528' stroke-opacity='.5' stroke-width='2'/%3E%3Cpath d='M9.7 11 Q126 13 238.8 10' stroke='%23501528' stroke-opacity='.4' stroke-width='3'/%3E%3Cpath d='M10.4 13 Q126 14 246.0 12' stroke='%23501528' stroke-opacity='.3' stroke-width='4'/%3E%3Cpath d='M11.6 22 Q126 18 252.4 23' stroke='%23501528' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M23.8 32 Q126 34 234.6 31' stroke='%23501528' stroke-opacity='.7' stroke-width='4'/%3E%3Cpath d='M15.8 32 Q126 32 247.6 33' stroke='%23501528' stroke-opacity='.4' stroke-width='2'/%3E%3Cpath d='M23.1 31 Q126 33 230.2 33' stroke='%23501528' stroke-opacity='.6' stroke-width='1'/%3E%3Cpath d='M28.9 40 Q126 41 232.8 39' stroke='%23501528' stroke-opacity='.4' stroke-width='2'/%3E%3Cpath d='M10.0 34 Q126 30 233.4 35' stroke='%23501528' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M26.0 9 Q126 9 240.6 8' stroke='%23501528' stroke-opacity='.4' stroke-width='1'/%3E%3Cpath d='M18.9 20 Q126 17 240.2 19' stroke='%23501528' stroke-opacity='.8' stroke-width='2'/%3E%3Cpath d='M20.3 21 Q126 18 244.8 23' stroke='%23501528' stroke-opacity='.7' stroke-width='2'/%3E%3Cpath d='M27.5 41 Q126 43 233.2 41' stroke='%23501528' stroke-opacity='.5' stroke-width='1'/%3E%3Cpath d='M20.5 41 Q126 39 239.2 40' stroke='%23501528' stroke-opacity='.4' stroke-width='2'/%3E%3Cpath d='M19.6 38 Q126 37 237.0 37' stroke='%23501528' stroke-opacity='.8' stroke-width='1'/%3E%3Cpath d='M7.8 29 Q126 27 240.4 31' stroke='%23501528' stroke-opacity='.5' stroke-width='3'/%3E%3Cpath d='M27.4 13 Q126 15 232.0 15' stroke='%23501528' stroke-opacity='.8' stroke-width='1'/%3E%3Cpath d='M17.3 36 Q126 34 239.2 37' stroke='%23501528' stroke-opacity='.5' stroke-width='3'/%3E%3Cpath d='M9.6 27 Q126 29 236.6 26' stroke='%23501528' stroke-opacity='.6' stroke-width='3'/%3E%3Cpath d='M12.6 24 Q126 22 235.4 23' stroke='%23501528' stroke-opacity='.6' stroke-width='3'/%3E%3Cpath d='M19.3 36 Q126 32 232.2 34' stroke='%23501528' stroke-opacity='.3' stroke-width='1'/%3E%3Cpath d='M16.8 29 Q126 25 244.4 31' stroke='%23501528' stroke-opacity='.5' stroke-width='1'/%3E%3Cpath d='M30.0 9 Q126 9 241.6 7' stroke='%23501528' stroke-opacity='.7' stroke-width='3'/%3E%3Cpath d='M20.2 28 Q126 30 243.0 27' stroke='%23501528' stroke-opacity='.7' stroke-width='3'/%3E%3Cpath d='M18.2 39 Q126 41 244.4 37' stroke='%23501528' stroke-opacity='.5' stroke-width='2'/%3E%3Cpath d='M20.6 19 Q126 21 232.6 20' stroke='%23501528' stroke-opacity='.5' stroke-width='2'/%3E%3Cpath d='M9.3 10 Q126 10 238.2 9' stroke='%23501528' stroke-opacity='.6' stroke-width='3'/%3E%3Cpath d='M14.2 18 Q126 16 239.0 17' stroke='%23501528' stroke-opacity='.4' stroke-width='1'/%3E%3Cpath d='M22.0 37 Q126 36 226.6 39' stroke='%23501528' stroke-opacity='.6' stroke-width='4'/%3E%3Cpath d='M5.8 17 Q126 17 248.4 17' stroke='%23501528' stroke-opacity='.4' stroke-width='3'/%3E%3Cpath d='M20.6 19 Q126 19 243.6 17' stroke='%23501528' stroke-opacity='.7' stroke-width='4'/%3E%3Cpath d='M17.2 39 Q126 41 240.4 37' stroke='%23501528' stroke-opacity='.6' stroke-width='3'/%3E%3Cpath d='M16.9 40 Q126 36 243.8 38' stroke='%23501528' stroke-opacity='.4' stroke-width='2'/%3E%3Cpath d='M26.0 37 Q126 33 237.6 37' stroke='%23501528' stroke-opacity='.7' stroke-width='4'/%3E%3Cpath d='M31.5 41 Q126 41 227.2 43' stroke='%23501528' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M9.4 33 Q126 30 241.0 34' stroke='%23501528' stroke-opacity='.4' stroke-width='1'/%3E%3Cpath d='M20.8 3 Q126 3 240.0 5' stroke='%23501528' stroke-opacity='.8' stroke-width='4'/%3E%3Cpath d='M13.6 22 Q126 23 240.4 20' stroke='%23501528' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M15.3 36 Q126 35 227.2 36' stroke='%23501528' stroke-opacity='.5' stroke-width='3'/%3E%3Cpath d='M18.2 7 Q126 3 240.4 5' stroke='%23501528' stroke-opacity='.4' stroke-width='4'/%3E%3Cpath d='M4.2 18 Q126 17 234.0 18' stroke='%23501528' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M13.4 13 Q126 10 233.0 12' stroke='%23501528' stroke-opacity='.6' stroke-width='1'/%3E%3Cpath d='M4.2 28 Q126 29 237.0 28' stroke='%23501528' stroke-opacity='.3' stroke-width='1'/%3E%3Cpath d='M26.4 33 Q126 30 242.0 33' stroke='%23501528' stroke-opacity='.7' stroke-width='1'/%3E%3Cpath d='M15.7 11 Q126 10 243.8 10' stroke='%23501528' stroke-opacity='.8' stroke-width='1'/%3E%3Cpath d='M27.9 6 Q126 6 231.8 7' stroke='%23501528' stroke-opacity='.4' stroke-width='3'/%3E%3Cpath d='M16.6 38 Q126 39 234.0 39' stroke='%23501528' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M2.0 23 Q126 22 242.0 24' stroke='%23501528' stroke-opacity='.4' stroke-width='4'/%3E%3Cpath d='M31.2 7 Q126 5 236.4 6' stroke='%23501528' stroke-opacity='.7' stroke-width='3'/%3E%3Cpath d='M13.2 28 Q126 28 243.0 26' stroke='%23501528' stroke-opacity='.8' stroke-width='2'/%3E%3Cpath d='M12.6 19 Q126 21 242.6 17' stroke='%23501528' stroke-opacity='.5' stroke-width='1'/%3E%3Cpath d='M16.3 21 Q126 18 239.8 23' stroke='%23501528' stroke-opacity='.3' stroke-width='4'/%3E%3Cpath d='M8.6 27 Q126 23 248.6 25' stroke='%23501528' stroke-opacity='.3' stroke-width='1'/%3E%3Cpath d='M14.2 18 Q126 14 240.0 18' stroke='%23501528' stroke-opacity='.7' stroke-width='2'/%3E%3Cpath d='M16.3 36 Q126 34 242.2 34' stroke='%23501528' stroke-opacity='.6' stroke-width='4'/%3E%3Cpath d='M20.0 34 Q126 35 237.4 32' stroke='%23501528' stroke-opacity='.3' stroke-width='2'/%3E%3Cpath d='M23.2 42 Q126 43 243.6 40' stroke='%23501528' stroke-opacity='.5' stroke-width='4'/%3E%3Cpath d='M22.6 27 Q126 29 251.6 25' stroke='%23501528' stroke-opacity='.5' stroke-width='1'/%3E%3Cpath d='M1.0 23 Q126 25 245.0 25' stroke='%23501528' stroke-opacity='.4' stroke-width='4'/%3E%3Cpath d='M21.6 38 Q126 40 238.0 40' stroke='%23501528' stroke-opacity='.8' stroke-width='1'/%3E%3Cpath d='M15.8 43 Q126 44 230.0 44' stroke='%23501528' stroke-opacity='.3' stroke-width='2'/%3E%3Cpath d='M10.2 18 Q126 16 233.0 20' stroke='%23501528' stroke-opacity='.4' stroke-width='3'/%3E%3Cpath d='M15.8 17 Q126 14 242.4 16' stroke='%23501528' stroke-opacity='.4' stroke-width='1'/%3E%3Cpath d='M16.6 8 Q126 10 235.0 7' stroke='%23501528' stroke-opacity='.6' stroke-width='1'/%3E%3Cpath d='M15.6 38 Q126 39 226.0 39' stroke='%23501528' stroke-opacity='.8' stroke-width='1'/%3E%3Cpath d='M11.6 19 Q126 20 242.6 20' stroke='%23501528' stroke-opacity='.5' stroke-width='1'/%3E%3Cpath d='M9.4 33 Q126 29 232.0 31' stroke='%23501528' stroke-opacity='.3' stroke-width='4'/%3E%3Cpath d='M12.5 41 Q126 43 232.2 42' stroke='%23501528' stroke-opacity='.6' stroke-width='3'/%3E%3Cpath d='M7.7 11 Q126 11 234.8 13' stroke='%23501528' stroke-opacity='.3' stroke-width='4'/%3E%3Cpath d='M19.8 43 Q126 40 231.0 44' stroke='%23501528' stroke-opacity='.8' stroke-width='4'/%3E%3Cpath d='M12.0 37 Q126 38 231.6 39' stroke='%23501528' stroke-opacity='.6' stroke-width='3'/%3E%3Cpath d='M17.5 5 Q126 1 225.2 7' stroke='%23501528' stroke-opacity='.8' stroke-width='1'/%3E%3Cpath d='M22.9 20 Q126 17 243.2 22' stroke='%23501528' stroke-opacity='.8' stroke-width='2'/%3E%3Cpath d='M19.0 37 Q126 39 242.6 38' stroke='%23501528' stroke-opacity='.8' stroke-width='2'/%3E%3Cpath d='M23.0 34 Q126 35 243.4 33' stroke='%23501528' stroke-opacity='.5' stroke-width='4'/%3E%3Cpath d='M21.2 18 Q126 16 235.0 18' stroke='%23501528' stroke-opacity='.5' stroke-width='4'/%3E%3Cpath d='M10.3 25 Q126 23 234.8 23' stroke='%23501528' stroke-opacity='.4' stroke-width='4'/%3E%3Cpath d='M26.4 33 Q126 32 248.0 34' stroke='%23501528' stroke-opacity='.7' stroke-width='1'/%3E%3Cpath d='M13 38q90 -3 200 1' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M54 16q90 -3 192 0' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M45 14q90 -3 189 -2' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M35 45q90 -3 169 2' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M18 39q90 -3 165 -3' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M97 42q90 -3 126 -3' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M4 13q90 -3 229 -2' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M98 23q90 -3 128 0' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M66 2q90 -3 187 0' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M57 20q90 -3 177 -3' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M7 35q90 -3 157 -3' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M35 31q90 -3 196 -3' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M22 36q90 -3 152 -3' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M15 25q90 -3 142 -2' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M65 45q90 -3 179 1' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M67 34q90 -3 117 1' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M44 23q90 -3 184 -3' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M45 30q90 -3 182 -2' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M55 28q90 -3 144 1' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M71 35q90 -3 142 0' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M80 17q90 -3 112 -1' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M40 18q90 -3 150 2' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M80 11q90 -3 170 1' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M85 45q90 -3 87 -3' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M3 44q90 -3 222 0' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M36 3q90 -3 148 -2' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M2 30q90 -3 210 -2' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M94 22q90 -3 101 -1' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M38 45q90 -3 184 -3' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M38 40q90 -3 155 1' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M57 2q90 -3 193 -2' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M46 44q90 -3 199 1' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M93 27q90 -3 159 -3' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M96 40q90 -3 72 -2' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M83 4q90 -3 140 1' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M45 34q90 -3 151 2' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M46 16q90 -3 131 2' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M13 5q90 -3 231 0' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M48 24q90 -3 134 1' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M30 35q90 -3 139 2' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M7 37q90 -3 237 -1' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M60 7q90 -3 111 -1' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M99 39q90 -3 92 -2' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M60 41q90 -3 117 -1' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M71 38q90 -3 138 -1' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M70 31q90 -3 135 2' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M98 14q90 -3 143 2' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M18 13q90 -3 184 -2' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3C/g%3E%3C/svg%3E") center/100% 100% no-repeat;
+  --lsb-over: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='48' viewBox='0 0 256 48' preserveAspectRatio='none'%3E%3Cg fill='none'%3E%3Cpath d='M19.8 14 Q126 15 229.6 12' stroke='%239e1e3b' stroke-opacity='.5' stroke-width='3'/%3E%3Cpath d='M7.6 19 Q126 21 241.6 17' stroke='%239e1e3b' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M22.3 10 Q126 10 246.2 12' stroke='%239e1e3b' stroke-opacity='.4' stroke-width='2'/%3E%3Cpath d='M22.1 15 Q126 16 247.2 14' stroke='%239e1e3b' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M5.1 15 Q126 15 239.2 17' stroke='%239e1e3b' stroke-opacity='.8' stroke-width='3'/%3E%3Cpath d='M4.5 30 Q126 31 237.8 30' stroke='%239e1e3b' stroke-opacity='.8' stroke-width='1'/%3E%3Cpath d='M20.0 12 Q126 9 246.4 12' stroke='%239e1e3b' stroke-opacity='.8' stroke-width='3'/%3E%3Cpath d='M17.6 8 Q126 6 229.0 6' stroke='%239e1e3b' stroke-opacity='.6' stroke-width='1'/%3E%3Cpath d='M13.5 41 Q126 39 239.2 42' stroke='%239e1e3b' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M20.1 15 Q126 16 243.2 16' stroke='%239e1e3b' stroke-opacity='.8' stroke-width='3'/%3E%3Cpath d='M29.3 36 Q126 37 229.2 35' stroke='%239e1e3b' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M15.2 4 Q126 5 224.6 4' stroke='%239e1e3b' stroke-opacity='.6' stroke-width='1'/%3E%3Cpath d='M24.5 41 Q126 42 232.2 40' stroke='%239e1e3b' stroke-opacity='.7' stroke-width='4'/%3E%3Cpath d='M27.4 13 Q126 10 231.0 12' stroke='%239e1e3b' stroke-opacity='.6' stroke-width='3'/%3E%3Cpath d='M22.5 41 Q126 39 243.2 40' stroke='%239e1e3b' stroke-opacity='.5' stroke-width='2'/%3E%3Cpath d='M9.7 11 Q126 13 238.8 10' stroke='%239e1e3b' stroke-opacity='.4' stroke-width='3'/%3E%3Cpath d='M10.4 13 Q126 14 246.0 12' stroke='%239e1e3b' stroke-opacity='.3' stroke-width='4'/%3E%3Cpath d='M11.6 22 Q126 18 252.4 23' stroke='%239e1e3b' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M23.8 32 Q126 34 234.6 31' stroke='%239e1e3b' stroke-opacity='.7' stroke-width='4'/%3E%3Cpath d='M15.8 32 Q126 32 247.6 33' stroke='%239e1e3b' stroke-opacity='.4' stroke-width='2'/%3E%3Cpath d='M23.1 31 Q126 33 230.2 33' stroke='%239e1e3b' stroke-opacity='.6' stroke-width='1'/%3E%3Cpath d='M28.9 40 Q126 41 232.8 39' stroke='%239e1e3b' stroke-opacity='.4' stroke-width='2'/%3E%3Cpath d='M10.0 34 Q126 30 233.4 35' stroke='%239e1e3b' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M26.0 9 Q126 9 240.6 8' stroke='%239e1e3b' stroke-opacity='.4' stroke-width='1'/%3E%3Cpath d='M18.9 20 Q126 17 240.2 19' stroke='%239e1e3b' stroke-opacity='.8' stroke-width='2'/%3E%3Cpath d='M20.3 21 Q126 18 244.8 23' stroke='%239e1e3b' stroke-opacity='.7' stroke-width='2'/%3E%3Cpath d='M27.5 41 Q126 43 233.2 41' stroke='%239e1e3b' stroke-opacity='.5' stroke-width='1'/%3E%3Cpath d='M20.5 41 Q126 39 239.2 40' stroke='%239e1e3b' stroke-opacity='.4' stroke-width='2'/%3E%3Cpath d='M19.6 38 Q126 37 237.0 37' stroke='%239e1e3b' stroke-opacity='.8' stroke-width='1'/%3E%3Cpath d='M7.8 29 Q126 27 240.4 31' stroke='%239e1e3b' stroke-opacity='.5' stroke-width='3'/%3E%3Cpath d='M27.4 13 Q126 15 232.0 15' stroke='%239e1e3b' stroke-opacity='.8' stroke-width='1'/%3E%3Cpath d='M17.3 36 Q126 34 239.2 37' stroke='%239e1e3b' stroke-opacity='.5' stroke-width='3'/%3E%3Cpath d='M9.6 27 Q126 29 236.6 26' stroke='%239e1e3b' stroke-opacity='.6' stroke-width='3'/%3E%3Cpath d='M12.6 24 Q126 22 235.4 23' stroke='%239e1e3b' stroke-opacity='.6' stroke-width='3'/%3E%3Cpath d='M19.3 36 Q126 32 232.2 34' stroke='%239e1e3b' stroke-opacity='.3' stroke-width='1'/%3E%3Cpath d='M16.8 29 Q126 25 244.4 31' stroke='%239e1e3b' stroke-opacity='.5' stroke-width='1'/%3E%3Cpath d='M30.0 9 Q126 9 241.6 7' stroke='%239e1e3b' stroke-opacity='.7' stroke-width='3'/%3E%3Cpath d='M20.2 28 Q126 30 243.0 27' stroke='%239e1e3b' stroke-opacity='.7' stroke-width='3'/%3E%3Cpath d='M18.2 39 Q126 41 244.4 37' stroke='%239e1e3b' stroke-opacity='.5' stroke-width='2'/%3E%3Cpath d='M20.6 19 Q126 21 232.6 20' stroke='%239e1e3b' stroke-opacity='.5' stroke-width='2'/%3E%3Cpath d='M9.3 10 Q126 10 238.2 9' stroke='%239e1e3b' stroke-opacity='.6' stroke-width='3'/%3E%3Cpath d='M14.2 18 Q126 16 239.0 17' stroke='%239e1e3b' stroke-opacity='.4' stroke-width='1'/%3E%3Cpath d='M22.0 37 Q126 36 226.6 39' stroke='%239e1e3b' stroke-opacity='.6' stroke-width='4'/%3E%3Cpath d='M5.8 17 Q126 17 248.4 17' stroke='%239e1e3b' stroke-opacity='.4' stroke-width='3'/%3E%3Cpath d='M20.6 19 Q126 19 243.6 17' stroke='%239e1e3b' stroke-opacity='.7' stroke-width='4'/%3E%3Cpath d='M17.2 39 Q126 41 240.4 37' stroke='%239e1e3b' stroke-opacity='.6' stroke-width='3'/%3E%3Cpath d='M16.9 40 Q126 36 243.8 38' stroke='%239e1e3b' stroke-opacity='.4' stroke-width='2'/%3E%3Cpath d='M26.0 37 Q126 33 237.6 37' stroke='%239e1e3b' stroke-opacity='.7' stroke-width='4'/%3E%3Cpath d='M31.5 41 Q126 41 227.2 43' stroke='%239e1e3b' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M9.4 33 Q126 30 241.0 34' stroke='%239e1e3b' stroke-opacity='.4' stroke-width='1'/%3E%3Cpath d='M20.8 3 Q126 3 240.0 5' stroke='%239e1e3b' stroke-opacity='.8' stroke-width='4'/%3E%3Cpath d='M13.6 22 Q126 23 240.4 20' stroke='%239e1e3b' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M15.3 36 Q126 35 227.2 36' stroke='%239e1e3b' stroke-opacity='.5' stroke-width='3'/%3E%3Cpath d='M18.2 7 Q126 3 240.4 5' stroke='%239e1e3b' stroke-opacity='.4' stroke-width='4'/%3E%3Cpath d='M4.2 18 Q126 17 234.0 18' stroke='%239e1e3b' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M13.4 13 Q126 10 233.0 12' stroke='%239e1e3b' stroke-opacity='.6' stroke-width='1'/%3E%3Cpath d='M4.2 28 Q126 29 237.0 28' stroke='%239e1e3b' stroke-opacity='.3' stroke-width='1'/%3E%3Cpath d='M26.4 33 Q126 30 242.0 33' stroke='%239e1e3b' stroke-opacity='.7' stroke-width='1'/%3E%3Cpath d='M15.7 11 Q126 10 243.8 10' stroke='%239e1e3b' stroke-opacity='.8' stroke-width='1'/%3E%3Cpath d='M27.9 6 Q126 6 231.8 7' stroke='%239e1e3b' stroke-opacity='.4' stroke-width='3'/%3E%3Cpath d='M16.6 38 Q126 39 234.0 39' stroke='%239e1e3b' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M2.0 23 Q126 22 242.0 24' stroke='%239e1e3b' stroke-opacity='.4' stroke-width='4'/%3E%3Cpath d='M31.2 7 Q126 5 236.4 6' stroke='%239e1e3b' stroke-opacity='.7' stroke-width='3'/%3E%3Cpath d='M13.2 28 Q126 28 243.0 26' stroke='%239e1e3b' stroke-opacity='.8' stroke-width='2'/%3E%3Cpath d='M12.6 19 Q126 21 242.6 17' stroke='%239e1e3b' stroke-opacity='.5' stroke-width='1'/%3E%3Cpath d='M16.3 21 Q126 18 239.8 23' stroke='%239e1e3b' stroke-opacity='.3' stroke-width='4'/%3E%3Cpath d='M8.6 27 Q126 23 248.6 25' stroke='%239e1e3b' stroke-opacity='.3' stroke-width='1'/%3E%3Cpath d='M14.2 18 Q126 14 240.0 18' stroke='%239e1e3b' stroke-opacity='.7' stroke-width='2'/%3E%3Cpath d='M16.3 36 Q126 34 242.2 34' stroke='%239e1e3b' stroke-opacity='.6' stroke-width='4'/%3E%3Cpath d='M20.0 34 Q126 35 237.4 32' stroke='%239e1e3b' stroke-opacity='.3' stroke-width='2'/%3E%3Cpath d='M23.2 42 Q126 43 243.6 40' stroke='%239e1e3b' stroke-opacity='.5' stroke-width='4'/%3E%3Cpath d='M22.6 27 Q126 29 251.6 25' stroke='%239e1e3b' stroke-opacity='.5' stroke-width='1'/%3E%3Cpath d='M1.0 23 Q126 25 245.0 25' stroke='%239e1e3b' stroke-opacity='.4' stroke-width='4'/%3E%3Cpath d='M21.6 38 Q126 40 238.0 40' stroke='%239e1e3b' stroke-opacity='.8' stroke-width='1'/%3E%3Cpath d='M15.8 43 Q126 44 230.0 44' stroke='%239e1e3b' stroke-opacity='.3' stroke-width='2'/%3E%3Cpath d='M10.2 18 Q126 16 233.0 20' stroke='%239e1e3b' stroke-opacity='.4' stroke-width='3'/%3E%3Cpath d='M15.8 17 Q126 14 242.4 16' stroke='%239e1e3b' stroke-opacity='.4' stroke-width='1'/%3E%3Cpath d='M16.6 8 Q126 10 235.0 7' stroke='%239e1e3b' stroke-opacity='.6' stroke-width='1'/%3E%3Cpath d='M15.6 38 Q126 39 226.0 39' stroke='%239e1e3b' stroke-opacity='.8' stroke-width='1'/%3E%3Cpath d='M11.6 19 Q126 20 242.6 20' stroke='%239e1e3b' stroke-opacity='.5' stroke-width='1'/%3E%3Cpath d='M9.4 33 Q126 29 232.0 31' stroke='%239e1e3b' stroke-opacity='.3' stroke-width='4'/%3E%3Cpath d='M12.5 41 Q126 43 232.2 42' stroke='%239e1e3b' stroke-opacity='.6' stroke-width='3'/%3E%3Cpath d='M7.7 11 Q126 11 234.8 13' stroke='%239e1e3b' stroke-opacity='.3' stroke-width='4'/%3E%3Cpath d='M19.8 43 Q126 40 231.0 44' stroke='%239e1e3b' stroke-opacity='.8' stroke-width='4'/%3E%3Cpath d='M12.0 37 Q126 38 231.6 39' stroke='%239e1e3b' stroke-opacity='.6' stroke-width='3'/%3E%3Cpath d='M17.5 5 Q126 1 225.2 7' stroke='%239e1e3b' stroke-opacity='.8' stroke-width='1'/%3E%3Cpath d='M22.9 20 Q126 17 243.2 22' stroke='%239e1e3b' stroke-opacity='.8' stroke-width='2'/%3E%3Cpath d='M19.0 37 Q126 39 242.6 38' stroke='%239e1e3b' stroke-opacity='.8' stroke-width='2'/%3E%3Cpath d='M23.0 34 Q126 35 243.4 33' stroke='%239e1e3b' stroke-opacity='.5' stroke-width='4'/%3E%3Cpath d='M21.2 18 Q126 16 235.0 18' stroke='%239e1e3b' stroke-opacity='.5' stroke-width='4'/%3E%3Cpath d='M10.3 25 Q126 23 234.8 23' stroke='%239e1e3b' stroke-opacity='.4' stroke-width='4'/%3E%3Cpath d='M26.4 33 Q126 32 248.0 34' stroke='%239e1e3b' stroke-opacity='.7' stroke-width='1'/%3E%3Cpath d='M13 38q90 -3 200 1' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M54 16q90 -3 192 0' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M45 14q90 -3 189 -2' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M35 45q90 -3 169 2' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M18 39q90 -3 165 -3' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M97 42q90 -3 126 -3' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M4 13q90 -3 229 -2' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M98 23q90 -3 128 0' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M66 2q90 -3 187 0' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M57 20q90 -3 177 -3' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M7 35q90 -3 157 -3' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M35 31q90 -3 196 -3' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M22 36q90 -3 152 -3' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M15 25q90 -3 142 -2' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M65 45q90 -3 179 1' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M67 34q90 -3 117 1' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M44 23q90 -3 184 -3' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M45 30q90 -3 182 -2' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M55 28q90 -3 144 1' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M71 35q90 -3 142 0' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M80 17q90 -3 112 -1' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M40 18q90 -3 150 2' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M80 11q90 -3 170 1' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M85 45q90 -3 87 -3' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M3 44q90 -3 222 0' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M36 3q90 -3 148 -2' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M2 30q90 -3 210 -2' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M94 22q90 -3 101 -1' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M38 45q90 -3 184 -3' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M38 40q90 -3 155 1' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M57 2q90 -3 193 -2' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M46 44q90 -3 199 1' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M93 27q90 -3 159 -3' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M96 40q90 -3 72 -2' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M83 4q90 -3 140 1' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M45 34q90 -3 151 2' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M46 16q90 -3 131 2' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M13 5q90 -3 231 0' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M48 24q90 -3 134 1' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M30 35q90 -3 139 2' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M7 37q90 -3 237 -1' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M60 7q90 -3 111 -1' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M99 39q90 -3 92 -2' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M60 41q90 -3 117 -1' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M71 38q90 -3 138 -1' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M70 31q90 -3 135 2' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M98 14q90 -3 143 2' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M18 13q90 -3 184 -2' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3C/g%3E%3C/svg%3E") center/100% 100% no-repeat;
+  --lsb-chosen: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='48' viewBox='0 0 256 48' preserveAspectRatio='none'%3E%3Cg fill='none'%3E%3Cpath d='M19.8 14 Q126 15 229.6 12' stroke='%23711b32' stroke-opacity='.5' stroke-width='3'/%3E%3Cpath d='M7.6 19 Q126 21 241.6 17' stroke='%23711b32' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M22.3 10 Q126 10 246.2 12' stroke='%23711b32' stroke-opacity='.4' stroke-width='2'/%3E%3Cpath d='M22.1 15 Q126 16 247.2 14' stroke='%23711b32' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M5.1 15 Q126 15 239.2 17' stroke='%23711b32' stroke-opacity='.8' stroke-width='3'/%3E%3Cpath d='M4.5 30 Q126 31 237.8 30' stroke='%23711b32' stroke-opacity='.8' stroke-width='1'/%3E%3Cpath d='M20.0 12 Q126 9 246.4 12' stroke='%23711b32' stroke-opacity='.8' stroke-width='3'/%3E%3Cpath d='M17.6 8 Q126 6 229.0 6' stroke='%23711b32' stroke-opacity='.6' stroke-width='1'/%3E%3Cpath d='M13.5 41 Q126 39 239.2 42' stroke='%23711b32' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M20.1 15 Q126 16 243.2 16' stroke='%23711b32' stroke-opacity='.8' stroke-width='3'/%3E%3Cpath d='M29.3 36 Q126 37 229.2 35' stroke='%23711b32' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M15.2 4 Q126 5 224.6 4' stroke='%23711b32' stroke-opacity='.6' stroke-width='1'/%3E%3Cpath d='M24.5 41 Q126 42 232.2 40' stroke='%23711b32' stroke-opacity='.7' stroke-width='4'/%3E%3Cpath d='M27.4 13 Q126 10 231.0 12' stroke='%23711b32' stroke-opacity='.6' stroke-width='3'/%3E%3Cpath d='M22.5 41 Q126 39 243.2 40' stroke='%23711b32' stroke-opacity='.5' stroke-width='2'/%3E%3Cpath d='M9.7 11 Q126 13 238.8 10' stroke='%23711b32' stroke-opacity='.4' stroke-width='3'/%3E%3Cpath d='M10.4 13 Q126 14 246.0 12' stroke='%23711b32' stroke-opacity='.3' stroke-width='4'/%3E%3Cpath d='M11.6 22 Q126 18 252.4 23' stroke='%23711b32' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M23.8 32 Q126 34 234.6 31' stroke='%23711b32' stroke-opacity='.7' stroke-width='4'/%3E%3Cpath d='M15.8 32 Q126 32 247.6 33' stroke='%23711b32' stroke-opacity='.4' stroke-width='2'/%3E%3Cpath d='M23.1 31 Q126 33 230.2 33' stroke='%23711b32' stroke-opacity='.6' stroke-width='1'/%3E%3Cpath d='M28.9 40 Q126 41 232.8 39' stroke='%23711b32' stroke-opacity='.4' stroke-width='2'/%3E%3Cpath d='M10.0 34 Q126 30 233.4 35' stroke='%23711b32' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M26.0 9 Q126 9 240.6 8' stroke='%23711b32' stroke-opacity='.4' stroke-width='1'/%3E%3Cpath d='M18.9 20 Q126 17 240.2 19' stroke='%23711b32' stroke-opacity='.8' stroke-width='2'/%3E%3Cpath d='M20.3 21 Q126 18 244.8 23' stroke='%23711b32' stroke-opacity='.7' stroke-width='2'/%3E%3Cpath d='M27.5 41 Q126 43 233.2 41' stroke='%23711b32' stroke-opacity='.5' stroke-width='1'/%3E%3Cpath d='M20.5 41 Q126 39 239.2 40' stroke='%23711b32' stroke-opacity='.4' stroke-width='2'/%3E%3Cpath d='M19.6 38 Q126 37 237.0 37' stroke='%23711b32' stroke-opacity='.8' stroke-width='1'/%3E%3Cpath d='M7.8 29 Q126 27 240.4 31' stroke='%23711b32' stroke-opacity='.5' stroke-width='3'/%3E%3Cpath d='M27.4 13 Q126 15 232.0 15' stroke='%23711b32' stroke-opacity='.8' stroke-width='1'/%3E%3Cpath d='M17.3 36 Q126 34 239.2 37' stroke='%23711b32' stroke-opacity='.5' stroke-width='3'/%3E%3Cpath d='M9.6 27 Q126 29 236.6 26' stroke='%23711b32' stroke-opacity='.6' stroke-width='3'/%3E%3Cpath d='M12.6 24 Q126 22 235.4 23' stroke='%23711b32' stroke-opacity='.6' stroke-width='3'/%3E%3Cpath d='M19.3 36 Q126 32 232.2 34' stroke='%23711b32' stroke-opacity='.3' stroke-width='1'/%3E%3Cpath d='M16.8 29 Q126 25 244.4 31' stroke='%23711b32' stroke-opacity='.5' stroke-width='1'/%3E%3Cpath d='M30.0 9 Q126 9 241.6 7' stroke='%23711b32' stroke-opacity='.7' stroke-width='3'/%3E%3Cpath d='M20.2 28 Q126 30 243.0 27' stroke='%23711b32' stroke-opacity='.7' stroke-width='3'/%3E%3Cpath d='M18.2 39 Q126 41 244.4 37' stroke='%23711b32' stroke-opacity='.5' stroke-width='2'/%3E%3Cpath d='M20.6 19 Q126 21 232.6 20' stroke='%23711b32' stroke-opacity='.5' stroke-width='2'/%3E%3Cpath d='M9.3 10 Q126 10 238.2 9' stroke='%23711b32' stroke-opacity='.6' stroke-width='3'/%3E%3Cpath d='M14.2 18 Q126 16 239.0 17' stroke='%23711b32' stroke-opacity='.4' stroke-width='1'/%3E%3Cpath d='M22.0 37 Q126 36 226.6 39' stroke='%23711b32' stroke-opacity='.6' stroke-width='4'/%3E%3Cpath d='M5.8 17 Q126 17 248.4 17' stroke='%23711b32' stroke-opacity='.4' stroke-width='3'/%3E%3Cpath d='M20.6 19 Q126 19 243.6 17' stroke='%23711b32' stroke-opacity='.7' stroke-width='4'/%3E%3Cpath d='M17.2 39 Q126 41 240.4 37' stroke='%23711b32' stroke-opacity='.6' stroke-width='3'/%3E%3Cpath d='M16.9 40 Q126 36 243.8 38' stroke='%23711b32' stroke-opacity='.4' stroke-width='2'/%3E%3Cpath d='M26.0 37 Q126 33 237.6 37' stroke='%23711b32' stroke-opacity='.7' stroke-width='4'/%3E%3Cpath d='M31.5 41 Q126 41 227.2 43' stroke='%23711b32' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M9.4 33 Q126 30 241.0 34' stroke='%23711b32' stroke-opacity='.4' stroke-width='1'/%3E%3Cpath d='M20.8 3 Q126 3 240.0 5' stroke='%23711b32' stroke-opacity='.8' stroke-width='4'/%3E%3Cpath d='M13.6 22 Q126 23 240.4 20' stroke='%23711b32' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M15.3 36 Q126 35 227.2 36' stroke='%23711b32' stroke-opacity='.5' stroke-width='3'/%3E%3Cpath d='M18.2 7 Q126 3 240.4 5' stroke='%23711b32' stroke-opacity='.4' stroke-width='4'/%3E%3Cpath d='M4.2 18 Q126 17 234.0 18' stroke='%23711b32' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M13.4 13 Q126 10 233.0 12' stroke='%23711b32' stroke-opacity='.6' stroke-width='1'/%3E%3Cpath d='M4.2 28 Q126 29 237.0 28' stroke='%23711b32' stroke-opacity='.3' stroke-width='1'/%3E%3Cpath d='M26.4 33 Q126 30 242.0 33' stroke='%23711b32' stroke-opacity='.7' stroke-width='1'/%3E%3Cpath d='M15.7 11 Q126 10 243.8 10' stroke='%23711b32' stroke-opacity='.8' stroke-width='1'/%3E%3Cpath d='M27.9 6 Q126 6 231.8 7' stroke='%23711b32' stroke-opacity='.4' stroke-width='3'/%3E%3Cpath d='M16.6 38 Q126 39 234.0 39' stroke='%23711b32' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M2.0 23 Q126 22 242.0 24' stroke='%23711b32' stroke-opacity='.4' stroke-width='4'/%3E%3Cpath d='M31.2 7 Q126 5 236.4 6' stroke='%23711b32' stroke-opacity='.7' stroke-width='3'/%3E%3Cpath d='M13.2 28 Q126 28 243.0 26' stroke='%23711b32' stroke-opacity='.8' stroke-width='2'/%3E%3Cpath d='M12.6 19 Q126 21 242.6 17' stroke='%23711b32' stroke-opacity='.5' stroke-width='1'/%3E%3Cpath d='M16.3 21 Q126 18 239.8 23' stroke='%23711b32' stroke-opacity='.3' stroke-width='4'/%3E%3Cpath d='M8.6 27 Q126 23 248.6 25' stroke='%23711b32' stroke-opacity='.3' stroke-width='1'/%3E%3Cpath d='M14.2 18 Q126 14 240.0 18' stroke='%23711b32' stroke-opacity='.7' stroke-width='2'/%3E%3Cpath d='M16.3 36 Q126 34 242.2 34' stroke='%23711b32' stroke-opacity='.6' stroke-width='4'/%3E%3Cpath d='M20.0 34 Q126 35 237.4 32' stroke='%23711b32' stroke-opacity='.3' stroke-width='2'/%3E%3Cpath d='M23.2 42 Q126 43 243.6 40' stroke='%23711b32' stroke-opacity='.5' stroke-width='4'/%3E%3Cpath d='M22.6 27 Q126 29 251.6 25' stroke='%23711b32' stroke-opacity='.5' stroke-width='1'/%3E%3Cpath d='M1.0 23 Q126 25 245.0 25' stroke='%23711b32' stroke-opacity='.4' stroke-width='4'/%3E%3Cpath d='M21.6 38 Q126 40 238.0 40' stroke='%23711b32' stroke-opacity='.8' stroke-width='1'/%3E%3Cpath d='M15.8 43 Q126 44 230.0 44' stroke='%23711b32' stroke-opacity='.3' stroke-width='2'/%3E%3Cpath d='M10.2 18 Q126 16 233.0 20' stroke='%23711b32' stroke-opacity='.4' stroke-width='3'/%3E%3Cpath d='M15.8 17 Q126 14 242.4 16' stroke='%23711b32' stroke-opacity='.4' stroke-width='1'/%3E%3Cpath d='M16.6 8 Q126 10 235.0 7' stroke='%23711b32' stroke-opacity='.6' stroke-width='1'/%3E%3Cpath d='M15.6 38 Q126 39 226.0 39' stroke='%23711b32' stroke-opacity='.8' stroke-width='1'/%3E%3Cpath d='M11.6 19 Q126 20 242.6 20' stroke='%23711b32' stroke-opacity='.5' stroke-width='1'/%3E%3Cpath d='M9.4 33 Q126 29 232.0 31' stroke='%23711b32' stroke-opacity='.3' stroke-width='4'/%3E%3Cpath d='M12.5 41 Q126 43 232.2 42' stroke='%23711b32' stroke-opacity='.6' stroke-width='3'/%3E%3Cpath d='M7.7 11 Q126 11 234.8 13' stroke='%23711b32' stroke-opacity='.3' stroke-width='4'/%3E%3Cpath d='M19.8 43 Q126 40 231.0 44' stroke='%23711b32' stroke-opacity='.8' stroke-width='4'/%3E%3Cpath d='M12.0 37 Q126 38 231.6 39' stroke='%23711b32' stroke-opacity='.6' stroke-width='3'/%3E%3Cpath d='M17.5 5 Q126 1 225.2 7' stroke='%23711b32' stroke-opacity='.8' stroke-width='1'/%3E%3Cpath d='M22.9 20 Q126 17 243.2 22' stroke='%23711b32' stroke-opacity='.8' stroke-width='2'/%3E%3Cpath d='M19.0 37 Q126 39 242.6 38' stroke='%23711b32' stroke-opacity='.8' stroke-width='2'/%3E%3Cpath d='M23.0 34 Q126 35 243.4 33' stroke='%23711b32' stroke-opacity='.5' stroke-width='4'/%3E%3Cpath d='M21.2 18 Q126 16 235.0 18' stroke='%23711b32' stroke-opacity='.5' stroke-width='4'/%3E%3Cpath d='M10.3 25 Q126 23 234.8 23' stroke='%23711b32' stroke-opacity='.4' stroke-width='4'/%3E%3Cpath d='M26.4 33 Q126 32 248.0 34' stroke='%23711b32' stroke-opacity='.7' stroke-width='1'/%3E%3Cpath d='M13 38q90 -3 200 1' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M54 16q90 -3 192 0' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M45 14q90 -3 189 -2' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M35 45q90 -3 169 2' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M18 39q90 -3 165 -3' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M97 42q90 -3 126 -3' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M4 13q90 -3 229 -2' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M98 23q90 -3 128 0' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M66 2q90 -3 187 0' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M57 20q90 -3 177 -3' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M7 35q90 -3 157 -3' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M35 31q90 -3 196 -3' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M22 36q90 -3 152 -3' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M15 25q90 -3 142 -2' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M65 45q90 -3 179 1' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M67 34q90 -3 117 1' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M44 23q90 -3 184 -3' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M45 30q90 -3 182 -2' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M55 28q90 -3 144 1' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M71 35q90 -3 142 0' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M80 17q90 -3 112 -1' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M40 18q90 -3 150 2' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M80 11q90 -3 170 1' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M85 45q90 -3 87 -3' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M3 44q90 -3 222 0' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M36 3q90 -3 148 -2' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M2 30q90 -3 210 -2' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M94 22q90 -3 101 -1' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M38 45q90 -3 184 -3' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M38 40q90 -3 155 1' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M57 2q90 -3 193 -2' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M46 44q90 -3 199 1' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M93 27q90 -3 159 -3' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M96 40q90 -3 72 -2' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M83 4q90 -3 140 1' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M45 34q90 -3 151 2' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M46 16q90 -3 131 2' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M13 5q90 -3 231 0' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M48 24q90 -3 134 1' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M30 35q90 -3 139 2' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M7 37q90 -3 237 -1' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M60 7q90 -3 111 -1' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M99 39q90 -3 92 -2' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M60 41q90 -3 117 -1' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M71 38q90 -3 138 -1' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M70 31q90 -3 135 2' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M98 14q90 -3 143 2' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M18 13q90 -3 184 -2' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3C/g%3E%3C/svg%3E") center/100% 100% no-repeat;
+  --lsb-ink: var(--ls-p-gothic-ink, #e4e3e3);
+  --lsb-halo: #ff8994;
+  --lsb-line: #00000000;
+  --lsb-off: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='48' viewBox='0 0 256 48' preserveAspectRatio='none'%3E%3Cg fill='none'%3E%3Cpath d='M19.8 14 Q126 15 229.6 12' stroke='%23361722' stroke-opacity='.5' stroke-width='3'/%3E%3Cpath d='M7.6 19 Q126 21 241.6 17' stroke='%23361722' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M22.3 10 Q126 10 246.2 12' stroke='%23361722' stroke-opacity='.4' stroke-width='2'/%3E%3Cpath d='M22.1 15 Q126 16 247.2 14' stroke='%23361722' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M5.1 15 Q126 15 239.2 17' stroke='%23361722' stroke-opacity='.8' stroke-width='3'/%3E%3Cpath d='M4.5 30 Q126 31 237.8 30' stroke='%23361722' stroke-opacity='.8' stroke-width='1'/%3E%3Cpath d='M20.0 12 Q126 9 246.4 12' stroke='%23361722' stroke-opacity='.8' stroke-width='3'/%3E%3Cpath d='M17.6 8 Q126 6 229.0 6' stroke='%23361722' stroke-opacity='.6' stroke-width='1'/%3E%3Cpath d='M13.5 41 Q126 39 239.2 42' stroke='%23361722' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M20.1 15 Q126 16 243.2 16' stroke='%23361722' stroke-opacity='.8' stroke-width='3'/%3E%3Cpath d='M29.3 36 Q126 37 229.2 35' stroke='%23361722' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M15.2 4 Q126 5 224.6 4' stroke='%23361722' stroke-opacity='.6' stroke-width='1'/%3E%3Cpath d='M24.5 41 Q126 42 232.2 40' stroke='%23361722' stroke-opacity='.7' stroke-width='4'/%3E%3Cpath d='M27.4 13 Q126 10 231.0 12' stroke='%23361722' stroke-opacity='.6' stroke-width='3'/%3E%3Cpath d='M22.5 41 Q126 39 243.2 40' stroke='%23361722' stroke-opacity='.5' stroke-width='2'/%3E%3Cpath d='M9.7 11 Q126 13 238.8 10' stroke='%23361722' stroke-opacity='.4' stroke-width='3'/%3E%3Cpath d='M10.4 13 Q126 14 246.0 12' stroke='%23361722' stroke-opacity='.3' stroke-width='4'/%3E%3Cpath d='M11.6 22 Q126 18 252.4 23' stroke='%23361722' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M23.8 32 Q126 34 234.6 31' stroke='%23361722' stroke-opacity='.7' stroke-width='4'/%3E%3Cpath d='M15.8 32 Q126 32 247.6 33' stroke='%23361722' stroke-opacity='.4' stroke-width='2'/%3E%3Cpath d='M23.1 31 Q126 33 230.2 33' stroke='%23361722' stroke-opacity='.6' stroke-width='1'/%3E%3Cpath d='M28.9 40 Q126 41 232.8 39' stroke='%23361722' stroke-opacity='.4' stroke-width='2'/%3E%3Cpath d='M10.0 34 Q126 30 233.4 35' stroke='%23361722' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M26.0 9 Q126 9 240.6 8' stroke='%23361722' stroke-opacity='.4' stroke-width='1'/%3E%3Cpath d='M18.9 20 Q126 17 240.2 19' stroke='%23361722' stroke-opacity='.8' stroke-width='2'/%3E%3Cpath d='M20.3 21 Q126 18 244.8 23' stroke='%23361722' stroke-opacity='.7' stroke-width='2'/%3E%3Cpath d='M27.5 41 Q126 43 233.2 41' stroke='%23361722' stroke-opacity='.5' stroke-width='1'/%3E%3Cpath d='M20.5 41 Q126 39 239.2 40' stroke='%23361722' stroke-opacity='.4' stroke-width='2'/%3E%3Cpath d='M19.6 38 Q126 37 237.0 37' stroke='%23361722' stroke-opacity='.8' stroke-width='1'/%3E%3Cpath d='M7.8 29 Q126 27 240.4 31' stroke='%23361722' stroke-opacity='.5' stroke-width='3'/%3E%3Cpath d='M27.4 13 Q126 15 232.0 15' stroke='%23361722' stroke-opacity='.8' stroke-width='1'/%3E%3Cpath d='M17.3 36 Q126 34 239.2 37' stroke='%23361722' stroke-opacity='.5' stroke-width='3'/%3E%3Cpath d='M9.6 27 Q126 29 236.6 26' stroke='%23361722' stroke-opacity='.6' stroke-width='3'/%3E%3Cpath d='M12.6 24 Q126 22 235.4 23' stroke='%23361722' stroke-opacity='.6' stroke-width='3'/%3E%3Cpath d='M19.3 36 Q126 32 232.2 34' stroke='%23361722' stroke-opacity='.3' stroke-width='1'/%3E%3Cpath d='M16.8 29 Q126 25 244.4 31' stroke='%23361722' stroke-opacity='.5' stroke-width='1'/%3E%3Cpath d='M30.0 9 Q126 9 241.6 7' stroke='%23361722' stroke-opacity='.7' stroke-width='3'/%3E%3Cpath d='M20.2 28 Q126 30 243.0 27' stroke='%23361722' stroke-opacity='.7' stroke-width='3'/%3E%3Cpath d='M18.2 39 Q126 41 244.4 37' stroke='%23361722' stroke-opacity='.5' stroke-width='2'/%3E%3Cpath d='M20.6 19 Q126 21 232.6 20' stroke='%23361722' stroke-opacity='.5' stroke-width='2'/%3E%3Cpath d='M9.3 10 Q126 10 238.2 9' stroke='%23361722' stroke-opacity='.6' stroke-width='3'/%3E%3Cpath d='M14.2 18 Q126 16 239.0 17' stroke='%23361722' stroke-opacity='.4' stroke-width='1'/%3E%3Cpath d='M22.0 37 Q126 36 226.6 39' stroke='%23361722' stroke-opacity='.6' stroke-width='4'/%3E%3Cpath d='M5.8 17 Q126 17 248.4 17' stroke='%23361722' stroke-opacity='.4' stroke-width='3'/%3E%3Cpath d='M20.6 19 Q126 19 243.6 17' stroke='%23361722' stroke-opacity='.7' stroke-width='4'/%3E%3Cpath d='M17.2 39 Q126 41 240.4 37' stroke='%23361722' stroke-opacity='.6' stroke-width='3'/%3E%3Cpath d='M16.9 40 Q126 36 243.8 38' stroke='%23361722' stroke-opacity='.4' stroke-width='2'/%3E%3Cpath d='M26.0 37 Q126 33 237.6 37' stroke='%23361722' stroke-opacity='.7' stroke-width='4'/%3E%3Cpath d='M31.5 41 Q126 41 227.2 43' stroke='%23361722' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M9.4 33 Q126 30 241.0 34' stroke='%23361722' stroke-opacity='.4' stroke-width='1'/%3E%3Cpath d='M20.8 3 Q126 3 240.0 5' stroke='%23361722' stroke-opacity='.8' stroke-width='4'/%3E%3Cpath d='M13.6 22 Q126 23 240.4 20' stroke='%23361722' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M15.3 36 Q126 35 227.2 36' stroke='%23361722' stroke-opacity='.5' stroke-width='3'/%3E%3Cpath d='M18.2 7 Q126 3 240.4 5' stroke='%23361722' stroke-opacity='.4' stroke-width='4'/%3E%3Cpath d='M4.2 18 Q126 17 234.0 18' stroke='%23361722' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M13.4 13 Q126 10 233.0 12' stroke='%23361722' stroke-opacity='.6' stroke-width='1'/%3E%3Cpath d='M4.2 28 Q126 29 237.0 28' stroke='%23361722' stroke-opacity='.3' stroke-width='1'/%3E%3Cpath d='M26.4 33 Q126 30 242.0 33' stroke='%23361722' stroke-opacity='.7' stroke-width='1'/%3E%3Cpath d='M15.7 11 Q126 10 243.8 10' stroke='%23361722' stroke-opacity='.8' stroke-width='1'/%3E%3Cpath d='M27.9 6 Q126 6 231.8 7' stroke='%23361722' stroke-opacity='.4' stroke-width='3'/%3E%3Cpath d='M16.6 38 Q126 39 234.0 39' stroke='%23361722' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M2.0 23 Q126 22 242.0 24' stroke='%23361722' stroke-opacity='.4' stroke-width='4'/%3E%3Cpath d='M31.2 7 Q126 5 236.4 6' stroke='%23361722' stroke-opacity='.7' stroke-width='3'/%3E%3Cpath d='M13.2 28 Q126 28 243.0 26' stroke='%23361722' stroke-opacity='.8' stroke-width='2'/%3E%3Cpath d='M12.6 19 Q126 21 242.6 17' stroke='%23361722' stroke-opacity='.5' stroke-width='1'/%3E%3Cpath d='M16.3 21 Q126 18 239.8 23' stroke='%23361722' stroke-opacity='.3' stroke-width='4'/%3E%3Cpath d='M8.6 27 Q126 23 248.6 25' stroke='%23361722' stroke-opacity='.3' stroke-width='1'/%3E%3Cpath d='M14.2 18 Q126 14 240.0 18' stroke='%23361722' stroke-opacity='.7' stroke-width='2'/%3E%3Cpath d='M16.3 36 Q126 34 242.2 34' stroke='%23361722' stroke-opacity='.6' stroke-width='4'/%3E%3Cpath d='M20.0 34 Q126 35 237.4 32' stroke='%23361722' stroke-opacity='.3' stroke-width='2'/%3E%3Cpath d='M23.2 42 Q126 43 243.6 40' stroke='%23361722' stroke-opacity='.5' stroke-width='4'/%3E%3Cpath d='M22.6 27 Q126 29 251.6 25' stroke='%23361722' stroke-opacity='.5' stroke-width='1'/%3E%3Cpath d='M1.0 23 Q126 25 245.0 25' stroke='%23361722' stroke-opacity='.4' stroke-width='4'/%3E%3Cpath d='M21.6 38 Q126 40 238.0 40' stroke='%23361722' stroke-opacity='.8' stroke-width='1'/%3E%3Cpath d='M15.8 43 Q126 44 230.0 44' stroke='%23361722' stroke-opacity='.3' stroke-width='2'/%3E%3Cpath d='M10.2 18 Q126 16 233.0 20' stroke='%23361722' stroke-opacity='.4' stroke-width='3'/%3E%3Cpath d='M15.8 17 Q126 14 242.4 16' stroke='%23361722' stroke-opacity='.4' stroke-width='1'/%3E%3Cpath d='M16.6 8 Q126 10 235.0 7' stroke='%23361722' stroke-opacity='.6' stroke-width='1'/%3E%3Cpath d='M15.6 38 Q126 39 226.0 39' stroke='%23361722' stroke-opacity='.8' stroke-width='1'/%3E%3Cpath d='M11.6 19 Q126 20 242.6 20' stroke='%23361722' stroke-opacity='.5' stroke-width='1'/%3E%3Cpath d='M9.4 33 Q126 29 232.0 31' stroke='%23361722' stroke-opacity='.3' stroke-width='4'/%3E%3Cpath d='M12.5 41 Q126 43 232.2 42' stroke='%23361722' stroke-opacity='.6' stroke-width='3'/%3E%3Cpath d='M7.7 11 Q126 11 234.8 13' stroke='%23361722' stroke-opacity='.3' stroke-width='4'/%3E%3Cpath d='M19.8 43 Q126 40 231.0 44' stroke='%23361722' stroke-opacity='.8' stroke-width='4'/%3E%3Cpath d='M12.0 37 Q126 38 231.6 39' stroke='%23361722' stroke-opacity='.6' stroke-width='3'/%3E%3Cpath d='M17.5 5 Q126 1 225.2 7' stroke='%23361722' stroke-opacity='.8' stroke-width='1'/%3E%3Cpath d='M22.9 20 Q126 17 243.2 22' stroke='%23361722' stroke-opacity='.8' stroke-width='2'/%3E%3Cpath d='M19.0 37 Q126 39 242.6 38' stroke='%23361722' stroke-opacity='.8' stroke-width='2'/%3E%3Cpath d='M23.0 34 Q126 35 243.4 33' stroke='%23361722' stroke-opacity='.5' stroke-width='4'/%3E%3Cpath d='M21.2 18 Q126 16 235.0 18' stroke='%23361722' stroke-opacity='.5' stroke-width='4'/%3E%3Cpath d='M10.3 25 Q126 23 234.8 23' stroke='%23361722' stroke-opacity='.4' stroke-width='4'/%3E%3Cpath d='M26.4 33 Q126 32 248.0 34' stroke='%23361722' stroke-opacity='.7' stroke-width='1'/%3E%3Cpath d='M13 38q90 -3 200 1' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M54 16q90 -3 192 0' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M45 14q90 -3 189 -2' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M35 45q90 -3 169 2' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M18 39q90 -3 165 -3' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M97 42q90 -3 126 -3' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M4 13q90 -3 229 -2' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M98 23q90 -3 128 0' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M66 2q90 -3 187 0' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M57 20q90 -3 177 -3' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M7 35q90 -3 157 -3' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M35 31q90 -3 196 -3' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M22 36q90 -3 152 -3' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M15 25q90 -3 142 -2' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M65 45q90 -3 179 1' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M67 34q90 -3 117 1' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M44 23q90 -3 184 -3' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M45 30q90 -3 182 -2' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M55 28q90 -3 144 1' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M71 35q90 -3 142 0' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M80 17q90 -3 112 -1' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M40 18q90 -3 150 2' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M80 11q90 -3 170 1' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M85 45q90 -3 87 -3' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M3 44q90 -3 222 0' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M36 3q90 -3 148 -2' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M2 30q90 -3 210 -2' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M94 22q90 -3 101 -1' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M38 45q90 -3 184 -3' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M38 40q90 -3 155 1' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M57 2q90 -3 193 -2' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M46 44q90 -3 199 1' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M93 27q90 -3 159 -3' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M96 40q90 -3 72 -2' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M83 4q90 -3 140 1' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M45 34q90 -3 151 2' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M46 16q90 -3 131 2' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M13 5q90 -3 231 0' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M48 24q90 -3 134 1' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M30 35q90 -3 139 2' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M7 37q90 -3 237 -1' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M60 7q90 -3 111 -1' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M99 39q90 -3 92 -2' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M60 41q90 -3 117 -1' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M71 38q90 -3 138 -1' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M70 31q90 -3 135 2' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M98 14q90 -3 143 2' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M18 13q90 -3 184 -2' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3C/g%3E%3C/svg%3E") center/100% 100% no-repeat;
+  --lsb-dim: var(--ls-p-gothic-muted, #b1afb9);
+  --lsb-faint: #00000000;
+}
+body[data-ldc-theme="fantasy"] :is(#lichsoma-daily-calendar-container,#ldc-panel,#ldc-phase-settings,.ldc-context-menu,.ldc-agenda-dialog,#lichsoma-daily-calendar-webfont-css-editor) {
+  --lsb-idle: #302d45;
+  --lsb-over: #3d4a5c;
+  --lsb-chosen: #204950;
+  --lsb-ink: var(--ls-p-fantasy-ink, #ece8f7);
+  --lsb-halo: var(--ls-p-fantasy-accent, #84ecdd);
+  --lsb-line: var(--ls-p-fantasy-line, #686487);
+  --lsb-off: #1d1930;
+  --lsb-dim: var(--ls-p-fantasy-muted, #c1b9d3);
+  --lsb-faint: var(--ls-p-fantasy-line, #686487);
+}
+@layer reset {
+  :is(body[data-ldc-theme="simple"][data-ldc-ui-theme="dark"],
+    body[data-ldc-theme="simple"][data-ldc-ui-theme="light"],
+    body[data-ldc-theme="terminal-green"],
+    body[data-ldc-theme="terminal-red"],
+    body[data-ldc-theme="orbital"],
+    body[data-ldc-theme="gothic-horror"],
+    body[data-ldc-theme="fantasy"]) :is(#lichsoma-daily-calendar-container,#ldc-phase-settings,.ldc-context-menu,.ldc-agenda-dialog,#lichsoma-daily-calendar-webfont-css-editor) {
+    & :is(button,a.button,.ui-control,.header-control,nav.tabs [data-tab],[role=tab]):not(.ldc-month-day,.lp-templates button,.lp-person,.lp-brand,.lp-face,.lp-pin,.lp-map-pin,.lp-scene-card,.lp-portrait,.lp-image,.lp-marker,.lp-card,.ldc-ticket,.macro,.folder-header,.actor-portrait,.portrait,.stage-character,.item-image,.color-picker,.file,.editor-content *,[contenteditable=true] *) {
+      --lsb-filter: initial;
+      --lsb-fill: var(--lsb-idle);
+      --lsb-glow: 0%;
+      --lsb-text: var(--lsb-ink);
+      --lsb-edge: var(--lsb-line);
+      &:where(.header-control,.icon,.taskbar-icon-btn,.taskbar-show-hotbar-btn,.player-list-toggle,.system-menu-btn,.system-menu-favorite-item,.page-heading) {
+        --lsb-fill: transparent;
+        --lsb-edge: transparent;
+      }
+      &:where(.default,[autofocus],.lp-primary,.primary,.save-css,button[type=submit]) { --lsb-glow: 56%; }
+      &:where(.active,.is-active,.selected,[aria-pressed=true],[aria-selected=true],[aria-current=true],:where(li.active) > .page-heading,[aria-current=page],.is-selected) {
+        --lsb-fill: var(--lsb-chosen);
+        --lsb-glow: 36%;
+      }
+      &:hover:not(:disabled,[disabled],[aria-disabled=true],.disabled) {
+        --lsb-fill: var(--lsb-over);
+        --lsb-glow: 44%;
+      }
+      &:focus-visible:not([aria-disabled=true],.disabled) { --lsb-glow: 78%; }
+      &:is(:disabled,[disabled],[aria-disabled=true],.disabled) {
+        --lsb-fill: var(--lsb-off);
+        --lsb-text: var(--lsb-dim);
+        --lsb-edge: var(--lsb-faint);
+        --lsb-glow: 0%;
+        opacity: 1 !important;
+        --lsb-filter: none;
+        cursor: not-allowed !important;
+      }
+      &, &:is(:hover,:focus,:focus-visible,:active,.active,.selected,[aria-current=true],[aria-pressed=true],:disabled,[aria-disabled=true],.disabled) {
+        background: var(--lsb-fill) !important;
+        border-color: var(--lsb-edge) !important;
+        color: var(--lsb-text) !important;
+        box-shadow: none !important;
+        text-shadow: none !important;
+        outline: none !important;
+        filter: var(--lsb-filter, drop-shadow(0 0 4px color-mix(in srgb,var(--lsb-halo) var(--lsb-glow),transparent))) !important;
+        transition: background-color .14s, color .14s, filter .14s;
+      }
+      @media (forced-colors: active) { &:focus-visible { outline: 2px solid Highlight !important; } }
+    }
+  }
+}
+
+body[data-ldc-theme="simple"][data-ldc-palette="detective"][data-ldc-ui-theme] :is(#lichsoma-daily-calendar-container,#ldc-panel,#ldc-phase-settings,.ldc-context-menu,.ldc-agenda-dialog,#lichsoma-daily-calendar-webfont-css-editor) {
+  --ldc-panel-bg:var(--ls-p-detective-panel, #f6efdc); --ldc-panel-border:var(--ls-p-detective-line, #ab9876); --ldc-text:var(--ls-p-detective-ink, #202d40); --ldc-input-value:var(--ls-p-detective-ink, #202d40);
+  --ldc-placeholder:var(--ls-p-detective-muted, #625748); --ldc-muted:var(--ls-p-detective-muted, #625748); --ldc-border:var(--ls-p-detective-line, #ab9876); --ldc-divider:#ab9876a6;
+  --ldc-button-bg:#e7dbc0; --ldc-hover-bg:#dccbaa; --ldc-hover-border:var(--ls-p-detective-accent, #883529); --ldc-accent:var(--ls-p-detective-accent, #883529);
+  --ldc-focus:var(--ls-p-detective-accent, #883529); --ldc-selected:#d6bf96;
+  --lsb-idle:#e7dbc0; --lsb-over:#dccbaa; --lsb-chosen:#d6bf96; --lsb-ink:var(--ls-p-detective-ink, #202d40);
+  --lsb-halo:var(--ls-p-detective-accent, #883529); --lsb-line:var(--ls-p-detective-line, #ab9876); --lsb-off:var(--ls-p-detective-panel, #f6efdc); --lsb-dim:var(--ls-p-detective-muted, #625748); --lsb-faint:var(--ls-p-detective-line, #ab9876);
+  --agenda-surface:var(--ls-p-detective-panel, #f6efdc); --agenda-ink:var(--ls-p-detective-ink, #202d40); --agenda-border:var(--ls-p-detective-line, #ab9876); --agenda-accent:var(--ls-p-detective-accent, #883529); --agenda-selection:#d6bf96;
+  color-scheme:light;
+}
+body[data-ldc-theme="simple"][data-ldc-palette="neon"][data-ldc-ui-theme] :is(#lichsoma-daily-calendar-container,#ldc-panel,#ldc-phase-settings,.ldc-context-menu,.ldc-agenda-dialog,#lichsoma-daily-calendar-webfont-css-editor) {
+  --ldc-panel-bg:var(--ls-p-neon-panel, #1a1231); --ldc-panel-border:var(--ls-p-neon-line, #70528c); --ldc-text:var(--ls-p-neon-ink, #f6efff); --ldc-input-value:var(--ls-p-neon-ink, #f6efff);
+  --ldc-placeholder:var(--ls-p-neon-muted, #c6b7dc); --ldc-muted:var(--ls-p-neon-muted, #c6b7dc); --ldc-border:var(--ls-p-neon-line, #70528c); --ldc-divider:#70528ca6;
+  --ldc-button-bg:#30214a; --ldc-hover-bg:#42265d; --ldc-hover-border:var(--ls-p-neon-accent, #61f4ff); --ldc-accent:var(--ls-p-neon-accent, #61f4ff);
+  --ldc-focus:var(--ls-p-neon-accent, #61f4ff); --ldc-selected:#542266;
+  --lsb-idle:#30214a; --lsb-over:#42265d; --lsb-chosen:#542266; --lsb-ink:var(--ls-p-neon-ink, #f6efff);
+  --lsb-halo:var(--ls-p-neon-accent, #61f4ff); --lsb-line:var(--ls-p-neon-line, #70528c); --lsb-off:var(--ls-p-neon-panel, #1a1231); --lsb-dim:var(--ls-p-neon-muted, #c6b7dc); --lsb-faint:var(--ls-p-neon-line, #70528c);
+  --agenda-surface:var(--ls-p-neon-panel, #1a1231); --agenda-ink:var(--ls-p-neon-ink, #f6efff); --agenda-border:var(--ls-p-neon-line, #70528c); --agenda-accent:var(--ls-p-neon-accent, #61f4ff); --agenda-selection:#542266;
+  color-scheme:dark;
+}
+
+@font-face {
+  font-family:LDC-Case;
+  src:url("../fonts/NotoSerifCJKjp-Regular.woff2");
+  font-display:swap;
+}
+@font-face {
+  font-family:LDC-Index;
+  src:url("../fonts/IBMPlexMono-Medium.ttf");
+  font-display:swap;
+}
+
+/* Local display faces for standalone installs. Keep script coverage in sync across packages. */
+@font-face {
+  font-family:LSNeon; src:url("../fonts/theme-display/gugi.ttf") format("truetype");
+  font-weight:700; font-display:swap; unicode-range:U+1100-11FF,U+3130-318F,U+AC00-D7A3;
+}
+@font-face {
+  font-family:LSNeon; src:url("../fonts/theme-display/audiowide.ttf") format("truetype");
+  font-weight:700; font-display:swap; unicode-range:U+0020-002F,U+0040-00FF;
+}
+@font-face {
+  font-family:LSNeon; src:url("../fonts/theme-display/orbitron.ttf") format("truetype");
+  font-weight:700; font-display:swap; unicode-range:U+0030-003F;
+}
+@font-face {
+  font-family:LSNeon; src:url("../fonts/theme-display/mochiypopone.ttf") format("truetype");
+  font-weight:700; font-display:swap; unicode-range:U+3000-30FF,U+31F0-31FF,U+3400-9FFF,U+F900-FAFF,U+FF00-FFEF;
+}
+@font-face {
+  font-family:LSConsole; src:url("../fonts/theme-display/dohyeon.ttf") format("truetype");
+  font-weight:700; font-display:swap; unicode-range:U+1100-11FF,U+3130-318F,U+AC00-D7A3;
+}
+@font-face {
+  font-family:LSConsole; src:url("../fonts/theme-display/oxanium.ttf") format("truetype");
+  font-weight:700; font-display:swap; unicode-range:U+0020-00FF;
+}
+@font-face {
+  font-family:LSConsole; src:url("../fonts/theme-display/mplus1p.ttf") format("truetype");
+  font-weight:700; font-display:swap; unicode-range:U+3000-30FF,U+31F0-31FF,U+3400-9FFF,U+F900-FAFF,U+FF00-FFEF;
+}
+
+@font-face {
+  font-family:LSDetective; src:url("../fonts/theme-display/blackhansans.ttf") format("truetype");
+  font-weight:700; font-display:swap; unicode-range:U+1100-11FF,U+3130-318F,U+AC00-D7A3;
+}
+@font-face {
+  font-family:LSDetective; src:url("../fonts/theme-display/oswald.ttf") format("truetype");
+  font-weight:700; font-display:swap; unicode-range:U+0020-00FF;
+}
+@font-face {
+  font-family:LSDetective; src:url("../fonts/theme-display/delagothicone.ttf") format("truetype");
+  font-weight:700; font-display:swap; unicode-range:U+3000-30FF,U+31F0-31FF,U+3400-9FFF,U+F900-FAFF,U+FF00-FFEF;
 }
